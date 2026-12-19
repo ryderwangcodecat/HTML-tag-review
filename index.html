@@ -1,0 +1,4014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML5 Tag Arena: ITS Exam Prep</title>
+  <!-- Optional Google Fonts with clean system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & THEME (VS Code / Developer Dark Aesthetic)
+       ========================================================================== */
+    :root {
+      --bg-base: #0b0f17;
+      --bg-surface: #131926;
+      --bg-elevated: #1c2436;
+      --bg-code: #090d14;
+      --border-subtle: #263147;
+      --border-bright: #3b4b6b;
+
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      /* Syntax-highlighting accents */
+      --tag-coral: #ff7b72;
+      --tag-orange: #fb923c;
+      --attr-cyan: #38bdf8;
+      --val-amber: #fbbf24;
+      --accent-purple: #a78bfa;
+      --emerald: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --rose: #f43f5e;
+      --rose-bg: rgba(244, 63, 94, 0.14);
+      --cyan-bg: rgba(56, 189, 248, 0.12);
+      --coral-bg: rgba(255, 123, 114, 0.12);
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+
+      --shadow-card: 0 12px 32px -8px rgba(0, 0, 0, 0.45);
+      --shadow-glow-coral: 0 0 20px rgba(255, 123, 114, 0.25);
+      --shadow-glow-cyan: 0 0 20px rgba(56, 189, 248, 0.25);
+      --transition: 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 10%, rgba(255, 123, 114, 0.08), transparent 40%);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    code, .mono {
+      font-family: var(--font-mono);
+    }
+
+    /* ==========================================================================
+       LAYOUT & HEADER
+       ========================================================================== */
+    .app-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 16px 48px;
+    }
+
+    .top-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 20px;
+      background: rgba(19, 25, 38, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 22px;
+      position: sticky;
+      top: 12px;
+      z-index: 40;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, rgba(255, 123, 114, 0.2), rgba(56, 189, 248, 0.2));
+      border: 1px solid rgba(255, 123, 114, 0.4);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--tag-coral);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--cyan-bg);
+      color: var(--attr-cyan);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-code);
+      padding: 5px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+    }
+
+    .nav-tab {
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: var(--transition);
+    }
+
+    .nav-tab:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .nav-tab.active {
+      background: linear-gradient(135deg, rgba(255, 123, 114, 0.2), rgba(251, 146, 60, 0.14));
+      color: #fff;
+      border: 1px solid rgba(255, 123, 114, 0.45);
+      box-shadow: 0 4px 14px rgba(255, 123, 114, 0.15);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      display: grid;
+      place-items: center;
+      transition: var(--transition);
+      font-size: 1rem;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--attr-cyan);
+      color: var(--attr-cyan);
+    }
+
+    .icon-btn.active {
+      border-color: var(--emerald);
+      color: var(--emerald);
+      background: var(--emerald-bg);
+    }
+
+    /* ==========================================================================
+       ACCOUNT BAR, SYNC INDICATOR & AUTH/PROFILE MODAL
+       ========================================================================== */
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      background: var(--bg-code);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--text-muted);
+    }
+
+    .sync-pill.synced {
+      border-color: rgba(16, 185, 129, 0.45);
+      color: var(--emerald);
+      background: var(--emerald-bg);
+    }
+    .sync-pill.synced .sync-dot { background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
+
+    .sync-pill.saving {
+      border-color: rgba(56, 189, 248, 0.45);
+      color: var(--attr-cyan);
+      background: var(--cyan-bg);
+    }
+    .sync-pill.saving .sync-dot {
+      background: var(--attr-cyan);
+      animation: pulseDot 0.9s infinite ease-in-out;
+    }
+
+    .sync-pill.offline {
+      border-color: rgba(251, 191, 36, 0.45);
+      color: var(--val-amber);
+      background: rgba(251, 191, 36, 0.12);
+    }
+    .sync-pill.offline .sync-dot { background: var(--val-amber); }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.75); }
+    }
+
+    .account-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: var(--transition);
+      max-width: 210px;
+    }
+
+    .account-btn:hover {
+      border-color: var(--attr-cyan);
+      background: #222c42;
+    }
+
+    .account-btn.signed-in {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .account-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: linear-gradient(135deg, var(--tag-coral), var(--attr-cyan));
+      display: grid;
+      place-items: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #0b0f17;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .account-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .account-name-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 9, 15, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 90;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeUp 0.2s ease;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 580px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-bright);
+      border-radius: var(--radius-xl);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      padding: 22px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--bg-code);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 18px;
+    }
+
+    .modal-tab {
+      flex: 1;
+      padding: 8px 12px;
+      border-radius: 7px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+
+    .modal-tab.active {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .google-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 11px;
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: var(--transition);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    .google-btn:hover {
+      background: #f1f5f9;
+      transform: translateY(-1px);
+    }
+
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 16px 0;
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .auth-divider::before,
+    .auth-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border-subtle);
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .text-input {
+      flex: 1;
+      min-width: 180px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--bg-code);
+      border: 1.5px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .text-input:focus {
+      border-color: var(--attr-cyan);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+    }
+
+    .notice-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      margin-top: 12px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+    }
+
+    .notice-box.warn {
+      border-color: rgba(251, 191, 36, 0.45);
+      background: rgba(251, 191, 36, 0.08);
+      color: #fde68a;
+    }
+
+    .notice-box.err {
+      border-color: rgba(244, 63, 94, 0.45);
+      background: var(--rose-bg);
+      color: #fda4af;
+    }
+
+    .profile-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .profile-avatar-lg {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--tag-coral), var(--attr-cyan));
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #0b0f17;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .profile-avatar-lg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .progress-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .leaderboard-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lb-row {
+      display: grid;
+      grid-template-columns: 38px 1fr auto;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 11px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .lb-row.me {
+      border-color: var(--attr-cyan);
+      background: rgba(56, 189, 248, 0.09);
+    }
+
+    .lb-rank {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.82rem;
+      background: var(--bg-code);
+      color: var(--text-secondary);
+    }
+
+    .lb-rank.r1 { background: rgba(251, 191, 36, 0.2); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.5); }
+    .lb-rank.r2 { background: rgba(148, 163, 184, 0.2); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.5); }
+    .lb-rank.r3 { background: rgba(251, 146, 60, 0.2); color: #fb923c; border: 1px solid rgba(251, 146, 60, 0.5); }
+
+    /* ==========================================================================
+       SHARED COMPONENTS
+       ========================================================================== */
+    .mode-section {
+      display: none;
+      animation: fadeUp 0.28s ease;
+    }
+
+    .mode-section.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      transition: var(--transition);
+    }
+
+    .pill:hover {
+      border-color: var(--border-bright);
+      color: var(--text-primary);
+    }
+
+    .pill.active {
+      background: var(--cyan-bg);
+      color: var(--attr-cyan);
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: var(--transition);
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f97316, #ef4444);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(249, 115, 22, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(249, 115, 22, 0.4);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-bright);
+      background: #232d42;
+    }
+
+    .btn-emerald {
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    .btn-emerald:hover {
+      background: rgba(16, 185, 129, 0.24);
+    }
+
+    .btn-rose {
+      background: var(--rose-bg);
+      color: var(--rose);
+      border-color: rgba(244, 63, 94, 0.45);
+    }
+
+    .btn-rose:hover {
+      background: rgba(244, 63, 94, 0.24);
+    }
+
+    /* Syntax-highlighted code block */
+    .code-box {
+      background: var(--bg-code);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      position: relative;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .code-box::before {
+      content: 'HTML5';
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      background: rgba(255,255,255,0.04);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .tok-bracket { color: #64748b; }
+    .tok-tag { color: var(--tag-coral); font-weight: 600; }
+    .tok-attr { color: var(--attr-cyan); }
+    .tok-val { color: var(--val-amber); }
+    .tok-comment { color: #64748b; font-style: italic; }
+    .tok-blank {
+      display: inline-block;
+      padding: 0 8px;
+      margin: 0 2px;
+      border-radius: 5px;
+      background: rgba(167, 139, 250, 0.22);
+      border: 1px dashed var(--accent-purple);
+      color: #ddd6fe;
+      font-weight: 700;
+    }
+
+    .tag-chip {
+      font-family: var(--font-mono);
+      color: var(--tag-coral);
+      background: var(--coral-bg);
+      border: 1px solid rgba(255, 123, 114, 0.28);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.86em;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .attr-chip {
+      font-family: var(--font-mono);
+      color: var(--attr-cyan);
+      background: var(--cyan-bg);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* Toast notification (replaces alert) */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-bright);
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+      z-index: 100;
+      opacity: 0;
+      transition: transform 0.28s ease, opacity 0.28s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* ==========================================================================
+       MODE 1: EXAM QUIZ
+       ========================================================================== */
+    .quiz-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .toggle-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--bg-code);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 3px;
+    }
+
+    .mode-switch button {
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+
+    .mode-switch button.active {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .stat-value {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .stat-value.coral { color: var(--tag-coral); }
+    .stat-value.cyan { color: var(--attr-cyan); }
+    .stat-value.emerald { color: var(--emerald); }
+    .stat-value.amber { color: var(--val-amber); }
+
+    .quiz-progress-wrap {
+      margin-bottom: 18px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-code);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--tag-coral), var(--attr-cyan));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .timer-track {
+      width: 100%;
+      height: 6px;
+      background: var(--bg-code);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+      display: none;
+    }
+
+    .timer-track.visible {
+      display: block;
+    }
+
+    .timer-fill {
+      height: 100%;
+      background: var(--emerald);
+      transition: width 0.1s linear, background-color 0.25s ease;
+    }
+
+    .timer-fill.warn { background: var(--val-amber); }
+    .timer-fill.danger { background: var(--rose); }
+
+    .question-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .cat-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(167, 139, 250, 0.14);
+      color: var(--accent-purple);
+      border: 1px solid rgba(167, 139, 250, 0.3);
+    }
+
+    .timer-badge {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--emerald);
+    }
+
+    .question-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .option-btn {
+      text-align: left;
+      padding: 15px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: var(--transition);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--attr-cyan);
+      background: #222c42;
+      transform: translateY(-1px);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--bg-code);
+      border: 1px solid var(--border-subtle);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .option-label {
+      font-family: var(--font-mono);
+      color: var(--tag-coral);
+      font-size: 0.96rem;
+      word-break: break-word;
+    }
+
+    .option-label.plain {
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .option-btn.correct {
+      background: var(--emerald-bg);
+      border-color: var(--emerald);
+    }
+
+    .option-btn.correct .option-key {
+      background: var(--emerald);
+      color: #06281e;
+      border-color: var(--emerald);
+    }
+
+    .option-btn.incorrect {
+      background: var(--rose-bg);
+      border-color: var(--rose);
+    }
+
+    .option-btn.incorrect .option-key {
+      background: var(--rose);
+      color: #fff;
+      border-color: var(--rose);
+    }
+
+    .feedback-box {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      display: none;
+      animation: fadeUp 0.22s ease;
+    }
+
+    .feedback-box.visible {
+      display: block;
+    }
+
+    .feedback-box.correct {
+      background: rgba(16, 185, 129, 0.09);
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    .feedback-box.incorrect {
+      background: rgba(244, 63, 94, 0.09);
+      border-color: rgba(244, 63, 94, 0.45);
+    }
+
+    .feedback-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .feedback-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feedback-box.correct .feedback-title { color: var(--emerald); }
+    .feedback-box.incorrect .feedback-title { color: var(--rose); }
+
+    .feedback-tip {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .feedback-tip strong {
+      color: var(--text-primary);
+    }
+
+    .feedback-actions {
+      margin-top: 14px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* Quiz Summary */
+    .summary-card {
+      text-align: center;
+      padding: 28px 20px;
+    }
+
+    .summary-score-ring {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.16), transparent 70%);
+      border: 3px solid var(--emerald);
+      font-family: var(--font-mono);
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--emerald);
+    }
+
+    .missed-list {
+      text-align: left;
+      margin-top: 22px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .missed-item {
+      background: var(--bg-elevated);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      border-radius: var(--radius-md);
+      padding: 12px 15px;
+    }
+
+    /* ==========================================================================
+       MODE 2: SEMANTIC LAYOUT BUILDER
+       ========================================================================== */
+    .builder-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .builder-grid {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .tag-bank {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      position: sticky;
+      top: 96px;
+    }
+
+    .tag-bank h3 {
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .tag-bank p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .bank-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bank-tag {
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--tag-coral);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: grab;
+      transition: var(--transition);
+      user-select: none;
+    }
+
+    .bank-tag:hover {
+      border-color: var(--tag-coral);
+      transform: translateX(2px);
+    }
+
+    .bank-tag.selected {
+      background: var(--coral-bg);
+      border-color: var(--tag-coral);
+      box-shadow: var(--shadow-glow-coral);
+    }
+
+    .bank-tag.used {
+      opacity: 0.45;
+      border-style: dashed;
+    }
+
+    .wireframe-shell {
+      background: var(--bg-code);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .browser-bar {
+      background: #161d2c;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .browser-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .browser-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .browser-dots span:nth-child(1) { background: #ef4444; }
+    .browser-dots span:nth-child(2) { background: #f59e0b; }
+    .browser-dots span:nth-child(3) { background: #10b981; }
+
+    .browser-url {
+      flex: 1;
+      background: var(--bg-code);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 4px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .wireframe-canvas {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .drop-zone {
+      border: 2px dashed var(--border-bright);
+      border-radius: var(--radius-md);
+      background: rgba(28, 36, 54, 0.55);
+      padding: 14px;
+      transition: var(--transition);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .drop-zone:hover, .drop-zone.drag-over {
+      border-color: var(--attr-cyan);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .drop-zone.filled {
+      border-style: solid;
+      border-color: rgba(255, 123, 114, 0.55);
+      background: rgba(255, 123, 114, 0.06);
+    }
+
+    .drop-zone.correct {
+      border-style: solid;
+      border-color: var(--emerald);
+      background: var(--emerald-bg);
+    }
+
+    .drop-zone.incorrect {
+      border-style: solid;
+      border-color: var(--rose);
+      background: var(--rose-bg);
+    }
+
+    .zone-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .zone-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .zone-desc {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .zone-slot {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 7px;
+      background: var(--bg-code);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+    }
+
+    .drop-zone.filled .zone-slot {
+      color: var(--tag-coral);
+      border-color: rgba(255, 123, 114, 0.45);
+    }
+
+    .drop-zone.correct .zone-slot {
+      color: var(--emerald);
+      border-color: var(--emerald);
+    }
+
+    .drop-zone.incorrect .zone-slot {
+      color: var(--rose);
+      border-color: var(--rose);
+    }
+
+    .wireframe-columns {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .nested-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .builder-results {
+      margin-top: 18px;
+      display: none;
+    }
+
+    .builder-results.visible {
+      display: block;
+      animation: fadeUp 0.25s ease;
+    }
+
+    .zone-explanation-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .zone-exp-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.83rem;
+    }
+
+    .zone-exp-card.ok { border-left: 3px solid var(--emerald); }
+    .zone-exp-card.err { border-left: 3px solid var(--rose); }
+
+    /* ==========================================================================
+       MODE 3: QUICK REVIEW CARDS (3D FLIP)
+       ========================================================================== */
+    .cards-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .mastery-bar-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .mastery-track-wrap {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .flashcard-stage {
+      perspective: 1200px;
+      max-width: 680px;
+      margin: 0 auto 20px;
+    }
+
+    .flashcard {
+      width: 100%;
+      min-height: 340px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.2, 0.85, 0.3, 1);
+      cursor: pointer;
+    }
+
+    .flashcard.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-front {
+      align-items: center;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 123, 114, 0.1), transparent 60%),
+        var(--bg-surface);
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.08), transparent 60%),
+        var(--bg-surface);
+      overflow-y: auto;
+    }
+
+    .card-tag-display {
+      font-family: var(--font-mono);
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      color: var(--tag-coral);
+      letter-spacing: -0.02em;
+      text-shadow: 0 4px 24px rgba(255, 123, 114, 0.25);
+      margin: 18px 0;
+    }
+
+    .card-status-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .card-status-badge.mastered {
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+
+    .card-status-badge.review {
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--val-amber);
+      border-color: rgba(251, 191, 36, 0.4);
+    }
+
+    .card-back-purpose {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .card-attrs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .card-controls {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 860px) {
+      .builder-grid {
+        grid-template-columns: 1fr;
+      }
+      .tag-bank {
+        position: static;
+      }
+      .bank-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .bank-tag {
+        flex: 1 1 auto;
+        min-width: 120px;
+      }
+      .wireframe-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .top-header {
+        position: static;
+        padding: 14px;
+      }
+      .stats-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-tabs {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .nav-tab {
+        flex: 1;
+        justify-content: center;
+        padding: 8px 10px;
+        font-size: 0.78rem;
+      }
+      .card-face {
+        padding: 20px;
+      }
+      .flashcard {
+        min-height: 380px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP HEADER & NAVIGATION -->
+    <header class="top-header">
+      <div class="brand">
+        <div class="brand-icon">&lt;/&gt;</div>
+        <div>
+          <div class="brand-title">
+            HTML5 Tag Arena
+            <span class="brand-badge">ITS Exam Prep</span>
+          </div>
+          <div class="brand-sub">Certification Review: Semantics, Media, Forms &amp; Core</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Game Modes">
+        <button class="nav-tab active" data-mode="quiz">
+          <span>&#9889;</span> Exam Quiz
+        </button>
+        <button class="nav-tab" data-mode="builder">
+          <span>&#9638;</span> Layout Builder
+        </button>
+        <button class="nav-tab" data-mode="cards">
+          <span>&#10697;</span> Review Cards
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <div id="syncIndicator" class="sync-pill" title="Cloud Sync Status">
+          <span class="sync-dot"></span>
+          <span id="syncText">Guest</span>
+        </div>
+        <button id="accountBtn" class="account-btn" title="Account &amp; Cloud Save">
+          <span class="account-avatar" id="headerAvatar">&#128100;</span>
+          <span class="account-name-text" id="headerAccountName">Sign In / Save</span>
+        </button>
+        <button id="headerSignOutBtn" class="icon-btn" title="Sign Out" aria-label="Sign Out" style="display: none;">
+          &#9211;
+        </button>
+        <button id="soundToggleBtn" class="icon-btn active" title="Toggle Sound Effects" aria-label="Toggle Sound Effects">
+          &#128266;
+        </button>
+      </div>
+    </header>
+
+    <!-- ========================================================================
+         MODE 1: EXAM QUIZ
+         ======================================================================== -->
+    <section id="mode-quiz" class="mode-section active">
+      <div class="quiz-controls-bar">
+        <div class="pill-row" id="quizCategoryPills">
+          <button class="pill active" data-cat="All">All Topics</button>
+          <button class="pill" data-cat="Semantics">Document Semantics</button>
+          <button class="pill" data-cat="Multimedia">Multimedia &amp; Graphics</button>
+          <button class="pill" data-cat="FormsTables">Forms &amp; Tables</button>
+          <button class="pill" data-cat="MetadataCore">Metadata &amp; Core</button>
+        </div>
+
+        <div class="toggle-group">
+          <div class="mode-switch" role="group" aria-label="Timer Mode">
+            <button id="studyModeBtn" class="active">Study Mode</button>
+            <button id="timedModeBtn">Timed (15s)</button>
+          </div>
+          <div class="mode-switch" role="group" aria-label="Round Length">
+            <button id="len10Btn" class="active">10 Qs</button>
+            <button id="lenAllBtn">All Qs</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Stats Strip -->
+      <div class="stats-strip">
+        <div class="stat-card">
+          <span class="stat-label">Score</span>
+          <span class="stat-value coral" id="statScore">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Accuracy</span>
+          <span class="stat-value emerald" id="statAccuracy">100%</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Streak</span>
+          <span class="stat-value amber" id="statStreak">0 &#128293;</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Progress</span>
+          <span class="stat-value cyan" id="statProgress">1 / 10</span>
+        </div>
+      </div>
+
+      <!-- Progress & Timer Bars -->
+      <div class="quiz-progress-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="quizProgressBar" style="width: 10%;"></div>
+        </div>
+        <div class="timer-track" id="timerTrack">
+          <div class="timer-fill" id="timerFill" style="width: 100%;"></div>
+        </div>
+      </div>
+
+      <!-- Question Panel -->
+      <div class="panel" id="quizCardPanel">
+        <div class="question-meta">
+          <span class="cat-tag" id="qCategoryBadge">Document Semantics</span>
+          <span class="timer-badge" id="timerBadge" style="display: none;">15s</span>
+        </div>
+
+        <h2 class="question-text" id="qPrompt">Loading question...</h2>
+
+        <div id="qCodeContainer" style="display: none;">
+          <pre class="code-box" id="qCodeBox"></pre>
+        </div>
+
+        <div class="options-grid" id="qOptionsGrid"></div>
+
+        <div class="feedback-box" id="qFeedbackBox">
+          <div class="feedback-header">
+            <div class="feedback-title" id="qFeedbackTitle"></div>
+            <span class="mono" style="font-size: 0.78rem; color: var(--text-muted);" id="qFeedbackTag"></span>
+          </div>
+          <p class="feedback-tip" id="qFeedbackTip"></p>
+          <div class="feedback-actions">
+            <button class="btn btn-primary" id="nextQuestionBtn">Next Question &#8594;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary Panel (hidden until round finishes) -->
+      <div class="panel summary-card" id="quizSummaryPanel" style="display: none;">
+        <div class="summary-score-ring" id="summaryAccuracyRing">80%</div>
+        <h2 style="font-size: 1.5rem; margin-bottom: 6px;" id="summaryHeadline">Round Complete!</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 18px;" id="summarySubtext"></p>
+
+        <div class="stats-strip" style="max-width: 600px; margin: 0 auto 20px;">
+          <div class="stat-card">
+            <span class="stat-label">Final Score</span>
+            <span class="stat-value coral" id="sumScore">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Correct</span>
+            <span class="stat-value emerald" id="sumCorrect">0/10</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Best Streak</span>
+            <span class="stat-value amber" id="sumStreak">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Missed Tags</span>
+            <span class="stat-value cyan" id="sumMissedCount">0</span>
+          </div>
+        </div>
+
+        <div class="pill-row" style="justify-content: center; margin-bottom: 10px;">
+          <button class="btn btn-primary" id="playAgainBtn">&#8635; New Round</button>
+          <button class="btn btn-secondary" id="retryMissedBtn" style="display: none;">&#127919; Practice Missed Only</button>
+        </div>
+
+        <div id="missedSection" style="display: none; margin-top: 24px; text-align: left;">
+          <h3 style="font-size: 1rem; color: var(--rose); margin-bottom: 10px;">Missed Tags to Review</h3>
+          <div class="missed-list" id="missedList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         MODE 2: SEMANTIC LAYOUT BUILDER
+         ======================================================================== -->
+    <section id="mode-builder" class="mode-section">
+      <div class="builder-header">
+        <div class="pill-row" id="builderChallengePills">
+          <button class="pill active" data-challenge="blog">Challenge 1: Blog Page (7 Zones)</button>
+          <button class="pill" data-challenge="product">Challenge 2: Product &amp; News (6 Zones)</button>
+        </div>
+
+        <div class="pill-row">
+          <button class="btn btn-secondary" id="resetBuilderBtn">&#8634; Reset</button>
+          <button class="btn btn-primary" id="checkBuilderBtn">&#10003; Check Layout</button>
+        </div>
+      </div>
+
+      <div class="builder-grid">
+        <!-- Tag Bank -->
+        <aside class="tag-bank">
+          <h3>HTML5 Tag Bank</h3>
+          <p>Click a tag then click a wireframe zone, or drag &amp; drop directly. Click a placed zone to clear it.</p>
+          <div class="bank-list" id="tagBankList"></div>
+        </aside>
+
+        <!-- Wireframe Canvas -->
+        <div>
+          <div class="wireframe-shell">
+            <div class="browser-bar">
+              <div class="browser-dots"><span></span><span></span><span></span></div>
+              <div class="browser-url" id="wireframeUrl">https://its-exam-prep.dev/blog-post.html</div>
+            </div>
+            <div class="wireframe-canvas" id="wireframeCanvas"></div>
+          </div>
+
+          <!-- Results & ITS Exam Explanations -->
+          <div class="panel builder-results" id="builderResultsPanel">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+              <h3 id="builderResultTitle" style="font-size: 1.1rem;">Layout Check Results</h3>
+              <span class="mono" id="builderScoreBadge" style="font-weight: 700;"></span>
+            </div>
+            <div class="zone-explanation-grid" id="builderExplanations"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         MODE 3: QUICK REVIEW CARDS
+         ======================================================================== -->
+    <section id="mode-cards" class="mode-section">
+      <div class="cards-top-bar">
+        <div class="pill-row" id="cardCategoryPills">
+          <button class="pill active" data-cat="All">All Tags</button>
+          <button class="pill" data-cat="Semantics">Semantics</button>
+          <button class="pill" data-cat="Multimedia">Multimedia</button>
+          <button class="pill" data-cat="FormsTables">Forms &amp; Tables</button>
+          <button class="pill" data-cat="MetadataCore">Metadata &amp; Core</button>
+          <button class="pill" data-cat="ReviewOnly">Needs Review</button>
+        </div>
+
+        <button class="btn btn-secondary" id="resetMasteryBtn" style="padding: 7px 12px; font-size: 0.8rem;">
+          Reset Progress
+        </button>
+      </div>
+
+      <!-- Mastery Progress Bar -->
+      <div class="mastery-bar-panel">
+        <div>
+          <div style="font-size: 0.82rem; font-weight: 700; color: var(--text-secondary);">OVERALL MASTERY</div>
+          <div class="mono" style="font-size: 1.15rem; font-weight: 800; color: var(--emerald);" id="masteryCountText">0 / 0 Mastered</div>
+        </div>
+        <div class="mastery-track-wrap">
+          <div class="progress-track" style="height: 10px;">
+            <div class="progress-fill" id="masteryProgressFill" style="width: 0%; background: linear-gradient(90deg, var(--emerald), var(--attr-cyan));"></div>
+          </div>
+        </div>
+        <div class="mono" style="font-size: 0.85rem; color: var(--text-muted);" id="cardCounterText">Card 1 of 1</div>
+      </div>
+
+      <!-- 3D Flashcard -->
+      <div class="flashcard-stage">
+        <div class="flashcard" id="flashcardEl" tabindex="0" role="button" aria-label="Flip flashcard">
+          <!-- Front -->
+          <div class="card-face card-front">
+            <div style="width: 100%; display: flex; justify-content: space-between; align-items: center;">
+              <span class="cat-tag" id="cardFrontCat">Semantics</span>
+              <span class="card-status-badge" id="cardStatusBadge">Unseen</span>
+            </div>
+            <div>
+              <div class="card-tag-display" id="cardFrontTag">&lt;track&gt;</div>
+              <div style="color: var(--text-secondary); font-size: 0.9rem;">Click card or press <kbd class="mono" style="background: var(--bg-elevated); padding: 2px 6px; border-radius: 4px; border: 1px solid var(--border-subtle);">Space</kbd> to flip</div>
+            </div>
+            <div style="font-size: 0.78rem; color: var(--text-muted);">ITS HTML5 &amp; CSS Certification Deck</div>
+          </div>
+
+          <!-- Back -->
+          <div class="card-face card-back">
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <span class="tag-chip" id="cardBackTag">&lt;track&gt;</span>
+                <span style="font-size: 0.74rem; color: var(--text-muted);">ITS Exam Reference</span>
+              </div>
+              <p class="card-back-purpose" id="cardBackPurpose"></p>
+              <div style="font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); font-weight: 700; margin-bottom: 6px;">Key ITS-Tested Attributes</div>
+              <div class="card-attrs" id="cardBackAttrs"></div>
+              <pre class="code-box" id="cardBackCode" style="font-size: 0.82rem; padding: 12px;"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card Controls -->
+      <div class="card-controls">
+        <button class="btn btn-secondary" id="prevCardBtn">&#8592; Prev</button>
+        <div class="pill-row">
+          <button class="btn btn-rose" id="markReviewBtn">&#8635; Review Again</button>
+          <button class="btn btn-emerald" id="markMasteredBtn">&#10003; Mastered</button>
+        </div>
+        <button class="btn btn-secondary" id="nextCardBtn">Next &#8594;</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Account, Progress & Leaderboard Modal -->
+  <div id="accountModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="accountModalTitle">&#9729;&#65039; Cloud Save &amp; Profile</h2>
+        <button id="closeAccountModalBtn" class="icon-btn" aria-label="Close modal">&#10005;</button>
+      </div>
+
+      <div class="modal-tabs">
+        <button class="modal-tab active" data-modal-tab="account">Account &amp; My Progress</button>
+        <button class="modal-tab" data-modal-tab="leaderboard">&#127942; Leaderboard</button>
+      </div>
+
+      <!-- TAB 1: ACCOUNT & MY PROGRESS -->
+      <div id="modalTabAccount">
+        <!-- Guest Sign-In View -->
+        <div id="authGuestView">
+          <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 14px;">
+            Save your ITS exam high scores, missed tags, layout builder badges, and flashcard mastery to the cloud so you can pick up on any device.
+          </p>
+
+          <button id="googleSignInBtn" class="google-btn">
+            <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+              <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+              <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+              <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+              <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+            </svg>
+            Sign in with Google
+          </button>
+
+          <div class="auth-divider">or save with a username</div>
+
+          <form id="usernameAuthForm">
+            <label for="usernameInput" style="display:block; font-size:0.8rem; font-weight:600; color:var(--text-secondary); margin-bottom:6px;">
+              Enter a custom username (3–20 letters, numbers, _ or -)
+            </label>
+            <div class="input-row">
+              <input id="usernameInput" class="text-input" type="text" placeholder="e.g. html5_ninja" minlength="3" maxlength="20" autocomplete="username" required>
+              <button type="submit" id="usernameSubmitBtn" class="btn btn-primary">Save / Load</button>
+            </div>
+          </form>
+
+          <div id="guestProgressHint" class="notice-box warn" style="display: none;">
+            <strong>Unsaved session progress detected!</strong> Sign in with Google or a Username above to merge and save your current progress to the cloud.
+          </div>
+
+          <div id="authErrorBox" class="notice-box err" style="display: none;"></div>
+        </div>
+
+        <!-- Merge Prompt View (shown when signing in with unsaved guest progress AND existing cloud data) -->
+        <div id="authMergeView" style="display: none;">
+          <div class="notice-box warn" style="margin-top: 0; margin-bottom: 14px;">
+            <strong style="display:block; margin-bottom:4px;">Cloud Profile Found + Local Session Progress</strong>
+            <span id="mergeDescription">You have unsaved progress from this guest session and an existing cloud profile. How would you like to proceed?</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <button id="mergeKeepBothBtn" class="btn btn-primary">&#10003; Merge Session + Cloud Progress (Recommended)</button>
+            <button id="mergeUseCloudBtn" class="btn btn-secondary">Load Cloud Profile Only (Discard Guest Session)</button>
+          </div>
+        </div>
+
+        <!-- Signed-In Profile View -->
+        <div id="authSignedInView" style="display: none;">
+          <div class="profile-card">
+            <div class="profile-avatar-lg" id="profileAvatarLg">U</div>
+            <div style="flex: 1; min-width: 180px;">
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <strong id="profileDisplayName" style="font-size: 1.05rem;">User</strong>
+                <span id="profileAuthBadge" class="brand-badge">Username</span>
+              </div>
+              <div id="profileSubInfo" style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 2px;"></div>
+              <div id="profileUidText" class="mono" style="font-size: 0.7rem; color: var(--text-muted); margin-top: 4px; word-break: break-all;"></div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button id="manualSyncBtn" class="btn btn-secondary" style="padding:7px 12px; font-size:0.8rem;">&#8635; Sync Now</button>
+              <button id="modalSignOutBtn" class="btn btn-rose" style="padding:7px 12px; font-size:0.8rem;">Sign Out</button>
+            </div>
+          </div>
+
+          <h3 style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-secondary); margin-bottom: 10px;">
+            My Cloud Progress
+          </h3>
+          <div class="progress-mini-grid">
+            <div class="stat-card">
+              <span class="stat-label">Quiz High Score</span>
+              <span class="stat-value coral" id="profHighScore">0</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Best Streak</span>
+              <span class="stat-value amber" id="profBestStreak">0</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Quizzes / Accuracy</span>
+              <span class="stat-value emerald" id="profQuizzesAcc">0 (0%)</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Flashcards Mastered</span>
+              <span class="stat-value cyan" id="profMastered">0 / 34</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Layout: Blog Page</span>
+              <span class="stat-value" id="profBlogBest" style="font-size:1rem;">0 / 7</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Layout: Product Page</span>
+              <span class="stat-value" id="profProductBest" style="font-size:1rem;">0 / 6</span>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; padding:12px 14px; background:var(--bg-elevated); border:1px solid var(--border-subtle); border-radius:10px;">
+            <div>
+              <div style="font-size:0.84rem; font-weight:700;">Saved Missed Tags: <span id="profMissedCount" class="mono" style="color:var(--rose);">0</span></div>
+              <div style="font-size:0.76rem; color:var(--text-muted);">Missed questions are saved automatically for targeted review.</div>
+            </div>
+            <button id="practiceSavedMissedBtn" class="btn btn-secondary" style="padding:7px 12px; font-size:0.8rem; display:none;">
+              &#127919; Practice Missed
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: LEADERBOARD -->
+      <div id="modalTabLeaderboard" style="display: none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <p style="font-size:0.84rem; color:var(--text-secondary);">Top ITS Exam Prep scores synced live across players.</p>
+          <span class="mono" style="font-size:0.74rem; color:var(--emerald);">LIVE</span>
+        </div>
+        <div id="leaderboardList" class="leaderboard-list">
+          <div style="text-align:center; padding:24px; color:var(--text-muted); font-size:0.88rem;">Loading leaderboard...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    /* ==========================================================================
+       FIREBASE INITIALIZATION (Auth + Firestore)
+       ========================================================================== */
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInAnonymously,
+      signInWithCustomToken,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      collection,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+    const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+    const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+    let fbApp = null;
+    let auth = null;
+    let db = null;
+    let firebaseReady = false;
+    let currentAuthUser = null;
+    let leaderboardUnsub = null;
+
+    /* ==========================================================================
+       CLOUD PROFILE STATE (In-Memory + Firestore Sync — No localStorage)
+       ========================================================================== */
+    function createEmptyProgress() {
+      return {
+        quiz: {
+          highScore: 0,
+          bestStreak: 0,
+          quizzesTaken: 0,
+          totalCorrect: 0,
+          totalAnswered: 0,
+          missedIds: []
+        },
+        builder: {
+          blogBest: 0,
+          blogCompleted: false,
+          productBest: 0,
+          productCompleted: false
+        },
+        flashcards: {}
+      };
+    }
+
+    const accountState = {
+      mode: 'guest', // 'guest' | 'google' | 'username'
+      displayName: '',
+      normalizedUsername: null,
+      email: null,
+      photoURL: null,
+      uid: null,
+      progress: createEmptyProgress(),
+      sessionDirty: false,
+      pendingMerge: null // { mode, displayName, normalizedUsername, email, photoURL, cloudData }
+    };
+
+    /* ==========================================================================
+       UTILITIES: SOUND ENGINE (Web Audio API) & HTML SYNTAX HIGHLIGHTER
+       ========================================================================== */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function playTone(type) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'correct') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.12);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.22);
+        } else if (type === 'incorrect') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(140, now + 0.18);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.22);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, now);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        }
+      } catch (e) {
+        // Ignore audio errors gracefully
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    /**
+     * Highlights raw HTML code safely for display inside <pre class="code-box">.
+     * Supports ___ blanks for fill-in-the-blank exam questions.
+     */
+    function highlightHTML(raw) {
+      let escaped = escapeHtml(raw);
+      // Highlight HTML comments first
+      escaped = escaped.replace(/(&lt;!--[\s\S]*?--&gt;)/g, '<span class="tok-comment">$1</span>');
+      // Highlight tags & attributes
+      escaped = escaped.replace(/(&lt;\/?)([a-zA-Z0-9!-]+|___)([\s\S]*?)(\/?&gt;)/g, (m, open, tag, rest, close) => {
+        const tagHtml = tag === '___'
+          ? '<span class="tok-blank">___</span>'
+          : `<span class="tok-tag">${tag}</span>`;
+        const attrsHtml = rest.replace(/(\s+)([a-zA-Z0-9-]+|___)(?:(=)(&quot;|")([^"]*?)(&quot;|"))?/g, (am, sp, attr, eq, q1, val, q2) => {
+          const aPart = attr === '___'
+            ? '<span class="tok-blank">___</span>'
+            : `<span class="tok-attr">${attr}</span>`;
+          if (!eq) return sp + aPart;
+          const vPart = val === '___'
+            ? '<span class="tok-blank">___</span>'
+            : `<span class="tok-val">"${val}"</span>`;
+          return `${sp}${aPart}=${vPart}`;
+        });
+        return `<span class="tok-bracket">${open}</span>${tagHtml}${attrsHtml}<span class="tok-bracket">${close}</span>`;
+      });
+      // Catch any remaining standalone blanks
+      escaped = escaped.replace(/___/g, '<span class="tok-blank">___</span>');
+      return escaped;
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /* ==========================================================================
+       DATA: 38 ITS-STYLE EXAM QUESTIONS
+       ========================================================================== */
+    const CATEGORY_LABELS = {
+      Semantics: 'Document Semantics',
+      Multimedia: 'Multimedia & Graphics',
+      FormsTables: 'Forms & Tables',
+      MetadataCore: 'Metadata & Core'
+    };
+
+    const QUIZ_QUESTIONS = [
+      // --- DOCUMENT SEMANTICS (11) ---
+      {
+        id: 'sem1', category: 'Semantics', tag: '<nav>',
+        prompt: 'Which semantic HTML5 element should wrap the primary block of major navigation links on a webpage?',
+        code: `<___>\n  <a href="index.html">Home</a>\n  <a href="courses.html">Courses</a>\n</___>`,
+        options: ['<nav>', '<header>', '<aside>', '<section>'],
+        answer: '<nav>',
+        tip: 'Use <nav> specifically for major navigation blocks (not every single link). Screen readers use <nav> landmarks to jump directly to site navigation.'
+      },
+      {
+        id: 'sem2', category: 'Semantics', tag: '<main>',
+        prompt: 'Which element identifies the dominant, unique content of the <body> and should appear only once per visible page?',
+        code: null,
+        options: ['<main>', '<article>', '<section>', '<div id="main">'],
+        answer: '<main>',
+        tip: 'ITS Exam Rule: A document should not have more than one visible <main> element, and it must not be nested inside <header>, <nav>, <article>, <aside>, or <footer>.'
+      },
+      {
+        id: 'sem3', category: 'Semantics', tag: '<article>',
+        prompt: 'You are coding a news portal where each story can be independently syndicated via RSS or shared on its own. Which tag fits each individual story?',
+        code: `<___>\n  <h2>HTML5 Certification Released</h2>\n  <p>Students worldwide are preparing...</p>\n</___>`,
+        options: ['<article>', '<section>', '<aside>', '<figure>'],
+        answer: '<article>',
+        tip: '<article> represents self-contained, independently distributable content (blog post, news story, forum comment). <section> groups thematic content.'
+      },
+      {
+        id: 'sem4', category: 'Semantics', tag: '<aside>',
+        prompt: 'Which semantic element is best suited for a sidebar containing related links, a glossary box, or pull-quotes tangentially related to the main content?',
+        code: null,
+        options: ['<aside>', '<details>', '<footer>', '<section>'],
+        answer: '<aside>',
+        tip: '<aside> marks content tangentially related to the surrounding content—commonly styled as a sidebar or callout box.'
+      },
+      {
+        id: 'sem5', category: 'Semantics', tag: '<figure> & <figcaption>',
+        prompt: 'Complete the markup to associate a self-contained diagram with a descriptive caption:',
+        code: `<figure>\n  <img src="dom-tree.png" alt="DOM hierarchy">\n  <___>Figure 1: The HTML5 DOM Tree</___>\n</figure>`,
+        options: ['<figcaption>', '<caption>', '<legend>', '<summary>'],
+        answer: '<figcaption>',
+        tip: 'Do not confuse caption tags on the ITS exam: <figcaption> is for <figure>, <caption> is for <table>, and <legend> is for <fieldset>.'
+      },
+      {
+        id: 'sem6', category: 'Semantics', tag: '<details> & <summary>',
+        prompt: 'Which pair of HTML5 tags creates a native collapsible/expandable FAQ widget without needing JavaScript?',
+        code: `<___>\n  <summary>What is the passing score?</summary>\n  <p>You need 700 out of 1000 points.</p>\n</___>`,
+        options: ['<details>', '<dialog>', '<aside>', '<section>'],
+        answer: '<details>',
+        tip: '<details> creates the disclosure widget and <summary> provides its visible clickable heading. Adding the boolean attribute "open" expands it by default.'
+      },
+      {
+        id: 'sem7', category: 'Semantics', tag: '<summary>',
+        prompt: 'Inside a <details> disclosure widget, which child element defines the visible heading that users click to toggle content?',
+        code: null,
+        options: ['<summary>', '<legend>', '<header>', '<caption >'],
+        answer: '<summary>',
+        tip: '<summary> must be the first child inside <details>. Without it, browsers display a generic "Details" label.'
+      },
+      {
+        id: 'sem8', category: 'Semantics', tag: '<mark>',
+        prompt: 'Which inline semantic tag highlights text for reference or search-result relevance (typically rendered with a yellow background)?',
+        code: `<p>Search results for <___>semantic</___> HTML5 tags.</p>`,
+        options: ['<mark>', '<strong>', '<em>', '<highlight>'],
+        answer: '<mark>',
+        tip: '<mark> denotes relevance in a current context (like search matches). There is no <highlight> tag in HTML5.'
+      },
+      {
+        id: 'sem9', category: 'Semantics', tag: '<time>',
+        prompt: 'Which element encodes a machine-readable date or time using the "datetime" attribute?',
+        code: `<p>Exam date: <___ datetime="2026-11-28">Nov 28, 2026</___></p>`,
+        options: ['<time>', '<date>', '<data>', '<meta>'],
+        answer: '<time>',
+        tip: '<time datetime="YYYY-MM-DD"> helps search engines and calendar tools parse dates accurately while showing human-friendly text.'
+      },
+      {
+        id: 'sem10', category: 'Semantics', tag: '<header>',
+        prompt: 'True to HTML5 specifications, which element can be used both at the top of the page AND as an introductory container inside an <article> or <section>?',
+        code: null,
+        options: ['<header>', '<head>', '<main>', '<title>'],
+        answer: '<header>',
+        tip: 'Unlike <head> (document metadata), <header> is visible introductory content and can appear multiple times (e.g., page banner + article header).'
+      },
+      {
+        id: 'sem11', category: 'Semantics', tag: '<footer>',
+        prompt: 'Which semantic tag typically contains authorship info, copyright notices, and contact links for its nearest sectioning root?',
+        code: `<___>\n  <p>&copy; 2026 Tech Academy. All rights reserved.</p>\n</___>`,
+        options: ['<footer>', '<bottom>', '<aside>', '<address>'],
+        answer: '<footer>',
+        tip: '<footer> is valid at the bottom of the page or inside an <article>/<section>. Remember: there is no <bottom> tag in HTML5.'
+      },
+
+      // --- MULTIMEDIA & GRAPHICS (10) ---
+      {
+        id: 'med1', category: 'Multimedia', tag: '<video>',
+        prompt: 'Which attribute must be added to a <video> element so users see play, pause, and volume buttons, plus an optional preview image via "poster"?',
+        code: `<video width="640" poster="thumb.jpg" ___>\n  <source src="demo.mp4" type="video/mp4">\n</video>`,
+        options: ['controls', 'buttons', 'player', 'showcontrols'],
+        answer: 'controls',
+        tip: 'Key ITS <video> attributes: controls (shows UI), poster (preview image), autoplay, muted (often required with autoplay), and loop.'
+      },
+      {
+        id: 'med2', category: 'Multimedia', tag: '<source>',
+        prompt: 'Inside <video> or <audio>, which void element lets you provide multiple media formats (e.g., MP4 and WebM) so the browser picks the first one it supports?',
+        code: `<audio controls>\n  <___ src="clip.ogg" type="audio/ogg">\n  <___ src="clip.mp3" type="audio/mpeg">\n</audio>`,
+        options: ['<source>', '<track>', '<media>', '<param>'],
+        answer: '<source>',
+        tip: '<source> uses src and type attributes inside <video>, <audio>, or <picture> for format fallback and responsive art direction.'
+      },
+      {
+        id: 'med3', category: 'Multimedia', tag: '<track>',
+        prompt: 'Which HTML5 element adds closed captions, subtitles, or chapter text files (.vtt) to a <video> or <audio> element?',
+        code: `<video controls>\n  <source src="lecture.mp4" type="video/mp4">\n  <___ src="en.vtt" kind="subtitles" srclang="en" label="English">\n</video>`,
+        options: ['<track>', '<caption >', '<subtitle>', '<source>'],
+        answer: '<track>',
+        tip: 'ITS Accessibility Favorite: <track> links WebVTT (.vtt) files using src, kind ("subtitles", "captions", "descriptions"), srclang, and label.'
+      },
+      {
+        id: 'med4', category: 'Multimedia', tag: '<canvas>',
+        prompt: 'Which HTML5 element provides a resolution-dependent bitmap drawing surface controlled dynamically via JavaScript?',
+        code: `<___ id="gameBoard" width="500" height="300">\n  Your browser does not support HTML5 graphics.\n</___>`,
+        options: ['<canvas>', '<svg>', '<figure>', '<draw>'],
+        answer: '<canvas>',
+        tip: 'ITS Exam Comparison: <canvas> is pixel-based (raster) and drawn via JavaScript—great for games. <svg> is XML vector-based and scales without losing sharpness.'
+      },
+      {
+        id: 'med5', category: 'Multimedia', tag: '<svg>',
+        prompt: 'You need a company logo that stays razor-sharp at any zoom level and can be styled directly with CSS. Which element should you use?',
+        code: `<___ width="100" height="100">\n  <circle cx="50" cy="50" r="40" fill="#38bdf8" />\n</___>`,
+        options: ['<svg>', '<canvas>', '<picture>', '<vector>'],
+        answer: '<svg>',
+        tip: '<svg> (Scalable Vector Graphics) defines resolution-independent vector shapes in XML and remains part of the DOM for CSS/JS interaction.'
+      },
+      {
+        id: 'med6', category: 'Multimedia', tag: '<picture>',
+        prompt: 'Which container element allows responsive art direction—serving different cropped images based on viewport media queries with an <img> fallback?',
+        code: `<___>\n  <source media="(min-width: 800px)" srcset="hero-wide.jpg">\n  <img src="hero-mobile.jpg" alt="Mountain sunrise">\n</___>`,
+        options: ['<picture>', '<figure>', '<image>', '<canvas>'],
+        answer: '<picture>',
+        tip: '<picture> wraps zero or more <source> tags (with media/srcset) and MUST include a fallback <img> tag with an alt attribute.'
+      },
+      {
+        id: 'med7', category: 'Multimedia', tag: '<map> & <area>',
+        prompt: 'You want to define clickable geometric hotspots (rect, circle, poly) on a single <img> using its "usemap" attribute. Which pair of elements is required?',
+        code: `<img src="campus.png" usemap="#campusMap" alt="Campus">\n<___ name="campusMap">\n  <area shape="rect" coords="0,0,80,80" href="lib.html" alt="Library">\n</___>`,
+        options: ['<map>', '<region>', '<hotspot>', '<figure>'],
+        answer: '<map>',
+        tip: 'The <img> usemap="#name" links to <map name="name">. Inside it, <area> defines shape, coords, href, and alt.'
+      },
+      {
+        id: 'med8', category: 'Multimedia', tag: '<area>',
+        prompt: 'Inside a client-side image <map>, which void element defines each clickable hotspot region?',
+        code: null,
+        options: ['<area>', '<zone>', '<link>', '<coords>'],
+        answer: '<area>',
+        tip: '<area> takes shape ("rect", "circle", "poly", "default"), coords, href, and alt (important for accessibility on the ITS exam).'
+      },
+      {
+        id: 'med9', category: 'Multimedia', tag: '<iframe>',
+        prompt: 'Which element embeds another external HTML webpage or interactive map inside a nested browsing context on your page?',
+        code: `<___ src="https://example.com/map" title="Store Location" width="600" height="400"></___>`,
+        options: ['<iframe>', '<embed>', '<frame>', '<portal>'],
+        answer: '<iframe>',
+        tip: '<iframe> uses src, width, height, sandbox (security restrictions), and title (accessibility). Note: <frame> and <frameset> are obsolete in HTML5.'
+      },
+      {
+        id: 'med10', category: 'Multimedia', tag: '<audio>',
+        prompt: 'Which HTML5 tag embeds sound content like a podcast episode directly in the browser without plugins?',
+        code: `<___ controls autoplay muted>\n  <source src="podcast.mp3" type="audio/mpeg">\n</___>`,
+        options: ['<audio>', '<sound>', '<bgsound>', '<track>'],
+        answer: '<audio>',
+        tip: '<audio> supports controls, loop, muted, and preload. Always place fallback text inside the element for older browsers.'
+      },
+
+      // --- FORMS & TABLES (10) ---
+      {
+        id: 'ft1', category: 'FormsTables', tag: '<fieldset> & <legend>',
+        prompt: 'Which element groups related form inputs together inside a box, and pairs with <legend> as its title?',
+        code: `<___>\n  <legend>Shipping Address</legend>\n  <label for="city">City:</label>\n  <input id="city" type="text">\n</___>`,
+        options: ['<fieldset>', '<formgroup>', '<optgroup>', '<section>'],
+        answer: '<fieldset>',
+        tip: '<fieldset> groups related controls visually and semantically; <legend> provides the caption for that group.'
+      },
+      {
+        id: 'ft2', category: 'FormsTables', tag: '<datalist>',
+        prompt: 'Which HTML5 element provides a list of predefined autocomplete suggestions for an <input> linked via its "list" attribute?',
+        code: `<input list="browsers" name="browser">\n<___ id="browsers">\n  <option value="Chrome">\n  <option value="Firefox">\n</___>`,
+        options: ['<datalist>', '<select>', '<optgroup>', '<autocomplete>'],
+        answer: '<datalist>',
+        tip: 'Unlike <select>, <datalist> lets users either pick a suggestion OR type their own custom value. Connect them with input list="id" -> datalist id="id".'
+      },
+      {
+        id: 'ft3', category: 'FormsTables', tag: '<label>',
+        prompt: 'To explicitly bind a <label> to an <input> for accessibility and larger click targets, which attribute on <label> must match the input’s "id"?',
+        code: `<label ___="userEmail">Email Address:</label>\n<input id="userEmail" type="email" required>`,
+        options: ['for', 'name', 'target', 'bind'],
+        answer: 'for',
+        tip: 'ITS Accessibility Staple: <label for="idName"> must exactly match <input id="idName">. Clicking the label then focuses the input.'
+      },
+      {
+        id: 'ft4', category: 'FormsTables', tag: '<optgroup>',
+        prompt: 'Inside a <select> dropdown menu, which tag groups related <option> items under a non-selectable bold subheading?',
+        code: `<select name="course">\n  <___ label="Web Development">\n    <option value="html">HTML5</option>\n    <option value="css">CSS3</option>\n  </___>\n</select>`,
+        options: ['<optgroup>', '<fieldset>', '<datalist>', '<group>'],
+        answer: '<optgroup>',
+        tip: '<optgroup label="..."> organizes long <select> dropdown lists into logical categories.'
+      },
+      {
+        id: 'ft5', category: 'FormsTables', tag: '<output>',
+        prompt: 'Which HTML5 form element is specifically designed to display the live result of a calculation or user action?',
+        code: `<form oninput="total.value=parseInt(a.value)+parseInt(b.value)">\n  <input type="range" id="a" value="50"> +\n  <input type="number" id="b" value="25"> =\n  <___ name="total" for="a b">75</___>\n</form>`,
+        options: ['<output>', '<result>', '<meter>', '<progress>'],
+        answer: '<output>',
+        tip: '<output> represents calculation results and can use the "for" attribute to list space-separated IDs of the inputs used in the calculation.'
+      },
+      {
+        id: 'ft6', category: 'FormsTables', tag: '<caption>',
+        prompt: 'Which element must be placed immediately after the opening <table> tag to provide an accessible title for the entire table?',
+        code: `<table>\n  <___>2026 Quarterly Exam Pass Rates</___>\n  <thead>...</thead>\n</table>`,
+        options: ['<caption>', '<figcaption>', '<legend>', '<thead>'],
+        answer: '<caption>',
+        tip: '<caption> is the official table title element and should be the very first child inside <table>.'
+      },
+      {
+        id: 'ft7', category: 'FormsTables', tag: '<thead> / <tbody> / <tfoot>',
+        prompt: 'Which three structural tags divide an HTML table into header rows, main data rows, and summary/footer rows for styling and printing?',
+        code: null,
+        options: ['<thead>, <tbody>, <tfoot>', '<header>, <main>, <footer>', '<thhead>, <thbody>, <thfoot>', '<trow>, <tdata>, <tsum>'],
+        answer: '<thead>, <tbody>, <tfoot>',
+        tip: 'Using <thead>, <tbody>, and <tfoot> lets browsers repeat headers/footers on printed pages and scroll the table body independently.'
+      },
+      {
+        id: 'ft8', category: 'FormsTables', tag: '<th scope>',
+        prompt: 'To improve screen-reader accessibility in a data table, which attribute on <th> specifies whether it is a header for a column or a row?',
+        code: `<tr>\n  <th ___="col">Tag</th>\n  <th ___="col">Category</th>\n</tr>`,
+        options: ['scope', 'axis', 'headers', 'role'],
+        answer: 'scope',
+        tip: '<th scope="col"> marks a column header and <th scope="row"> marks a row header—frequently tested on the ITS exam.'
+      },
+      {
+        id: 'ft9', category: 'FormsTables', tag: '<dl> / <dt> / <dd>',
+        prompt: 'You are building a glossary of HTML terms and their definitions. Which three tags form a semantic Description List?',
+        code: `<dl>\n  <___>DOM</___>\n  <dd>Document Object Model</dd>\n</dl>`,
+        options: ['<dt>', '<dd>', '<li>', '<term>'],
+        answer: '<dt>',
+        tip: '<dl> = Description List container, <dt> = Description Term (the word), <dd> = Description Details (the definition).'
+      },
+      {
+        id: 'ft10', category: 'FormsTables', tag: '<legend>',
+        prompt: 'Which element defines a visible caption inside the border of a <fieldset> container?',
+        code: null,
+        options: ['<legend>', '<caption>', '<label>', '<summary>'],
+        answer: '<legend>',
+        tip: 'Remember the ITS triad: <fieldset> -> <legend>, <table> -> <caption>, <figure> -> <figcaption>.'
+      },
+
+      // --- METADATA & CORE (9) ---
+      {
+        id: 'mc1', category: 'MetadataCore', tag: '<!DOCTYPE html>',
+        prompt: 'What must be the very first line of an HTML5 document to ensure browsers render the page in Standards Mode instead of Quirks Mode?',
+        code: null,
+        options: ['<!DOCTYPE html>', '<html version="5.0">', '<meta doctype="html5">', '<!HTML5>'],
+        answer: '<!DOCTYPE html>',
+        tip: '<!DOCTYPE html> is a declaration (not an HTML tag), is case-insensitive, and tells the browser to use modern HTML5 standards mode.'
+      },
+      {
+        id: 'mc2', category: 'MetadataCore', tag: '<meta charset>',
+        prompt: 'Which <meta> tag inside <head> ensures international characters and symbols display properly using Unicode?',
+        code: `<head>\n  <meta ___="UTF-8">\n</head>`,
+        options: ['charset', 'encoding', 'content', 'lang'],
+        answer: 'charset',
+        tip: '<meta charset="UTF-8"> should be placed near the top of <head> (within the first 1024 bytes) so the browser decodes the page cleanly.'
+      },
+      {
+        id: 'mc3', category: 'MetadataCore', tag: '<meta name="viewport">',
+        prompt: 'Which <meta> tag is essential for responsive web design so mobile devices match the page width to the screen width?',
+        code: `<meta name="___" content="width=device-width, initial-scale=1.0">`,
+        options: ['viewport', 'responsive', 'mobile', 'screen'],
+        answer: 'viewport',
+        tip: 'Without <meta name="viewport" content="width=device-width, initial-scale=1.0">, mobile browsers zoom out to simulate a desktop screen.'
+      },
+      {
+        id: 'mc4', category: 'MetadataCore', tag: '<link>',
+        prompt: 'Which void element inside <head> attaches an external CSS stylesheet to an HTML document?',
+        code: `<___ rel="stylesheet" href="styles.css">`,
+        options: ['<link>', '<style>', '<script>', '<a >'],
+        answer: '<link>',
+        tip: '<link> uses rel="stylesheet" and href="path/to/file.css". Notice it uses href (NOT src) and has no closing tag.'
+      },
+      {
+        id: 'mc5', category: 'MetadataCore', tag: '<noscript>',
+        prompt: 'Which element displays fallback HTML content only when a user’s browser has JavaScript disabled or does not support scripting?',
+        code: `<___>\n  <p>Please enable JavaScript to use the interactive quiz.</p>\n</___>`,
+        options: ['<noscript>', '<fallback>', '<script alt>', '<nojs>'],
+        answer: '<noscript>',
+        tip: '<noscript> is tested in the ITS "Script and Link" domain. It provides graceful degradation when scripts cannot run.'
+      },
+      {
+        id: 'mc6', category: 'MetadataCore', tag: '<base>',
+        prompt: 'Which <head> element sets a default base URL and/or default target window for ALL relative links on the page?',
+        code: `<head>\n  <___ href="https://example.com/assets/" target="_blank">\n</head>`,
+        options: ['<base>', '<link>', '<meta>', '<root>'],
+        answer: '<base>',
+        tip: 'There can only be ONE <base> element per document, placed inside <head>. Every relative href/src resolves against it.'
+      },
+      {
+        id: 'mc7', category: 'MetadataCore', tag: '<strong> vs <b>',
+        prompt: 'What is the key semantic difference between <strong> and <b> on the ITS HTML5 exam?',
+        code: null,
+        options: [
+          '<strong> conveys strong importance; <b> is purely stylistic attention without extra importance',
+          '<b> is deprecated and invalid in HTML5; <strong> replaces it',
+          '<strong> only works inside headings; <b> works inside paragraphs',
+          'There is no difference; screen readers treat both identically'
+        ],
+        plainOptions: true,
+        answer: '<strong> conveys strong importance; <b> is purely stylistic attention without extra importance',
+        tip: 'Both <b> and <strong> are valid in HTML5! Use <strong> for urgent/important warnings; use <b> for keywords or product names with no extra urgency.'
+      },
+      {
+        id: 'mc8', category: 'MetadataCore', tag: '<em> vs <i>',
+        prompt: 'When should you choose <em> instead of <i> in semantic HTML5?',
+        code: null,
+        options: [
+          'When stressing a word changes the meaning of the sentence',
+          'When marking a foreign phrase, technical term, or ship name',
+          'When embedding an icon font glyph',
+          'Whenever you want italic text for decoration'
+        ],
+        plainOptions: true,
+        answer: 'When stressing a word changes the meaning of the sentence',
+        tip: '<em> adds verbal stress emphasis (screen readers change vocal tone). <i> is for alternate voice/mood like foreign phrases or technical terms.'
+      },
+      {
+        id: 'mc9', category: 'MetadataCore', tag: '<abbr> & <blockquote>',
+        prompt: 'Which tag marks an acronym or abbreviation and uses the "title" attribute to show its full expansion on hover?',
+        code: `<p>Pass the <___ title="Information Technology Specialist">ITS</___> exam!</p>`,
+        options: ['<abbr>', '<acronym>', '<cite>', '<blockquote>'],
+        answer: '<abbr>',
+        tip: '<abbr title="..."> replaced the obsolete <acronym> tag in HTML5. Meanwhile, <blockquote> is used for extended quotations (with optional cite="url").'
+      }
+    ];
+
+    /* ==========================================================================
+       DATA: SEMANTIC LAYOUT BUILDER CHALLENGES
+       ========================================================================== */
+    const BUILDER_CHALLENGES = {
+      blog: {
+        url: 'https://its-exam-prep.dev/blog/semantic-html5.html',
+        tags: ['<header>', '<nav>', '<main>', '<article>', '<aside>', '<figure>', '<footer>'],
+        zones: [
+          {
+            id: 'z-header',
+            title: 'Top Banner',
+            desc: 'Site logo, main title, and introductory search bar at the top of the page.',
+            expected: '<header>',
+            explanation: '<header> holds introductory content like the brand logo and site banner.'
+          },
+          {
+            id: 'z-nav',
+            title: 'Navigation Bar',
+            desc: 'Primary site-wide menu links (Home, Tutorials, Practice Tests, Contact).',
+            expected: '<nav>',
+            explanation: '<nav> wraps the major block of navigation links for accessibility landmarks.'
+          },
+          {
+            id: 'z-main',
+            title: 'Primary Content Wrapper',
+            desc: 'Container for the unique, dominant content of this webpage (once per page).',
+            expected: '<main>',
+            explanation: '<main> identifies the primary content area so screen readers can skip repeated chrome.'
+          },
+          {
+            id: 'z-article',
+            title: 'Blog Post',
+            desc: 'Self-contained, independently shareable tutorial post with its own heading and paragraphs.',
+            expected: '<article>',
+            explanation: '<article> represents independent, syndicatable content like a blog post or news story.'
+          },
+          {
+            id: 'z-figure',
+            title: 'Image with Caption',
+            desc: 'Self-contained HTML5 diagram paired with a caption inside the blog post.',
+            expected: '<figure>',
+            explanation: '<figure> wraps media (images, diagrams, code snippets) that can be referenced with a <figcaption>.'
+          },
+          {
+            id: 'z-aside',
+            title: 'Related Sidebar',
+            desc: 'Sidebar showing "Related Articles", author bio, and newsletter signup.',
+            expected: '<aside>',
+            explanation: '<aside> contains tangentially related content such as sidebars, callouts, or related links.'
+          },
+          {
+            id: 'z-footer',
+            title: 'Bottom Copyright Area',
+            desc: 'Copyright notice, privacy policy link, and social icons at the bottom.',
+            expected: '<footer>',
+            explanation: '<footer> holds closing metadata like copyright, authorship, and secondary site links.'
+          }
+        ],
+        renderHTML(renderZone) {
+          return `
+            ${renderZone('z-header')}
+            ${renderZone('z-nav')}
+            <div class="drop-zone-wrapper">
+              ${renderZone('z-main', `
+                <div class="wireframe-columns">
+                  ${renderZone('z-article', `
+                    <div class="nested-stack">
+                      ${renderZone('z-figure')}
+                    </div>
+                  `)}
+                  ${renderZone('z-aside')}
+                </div>
+              `)}
+            </div>
+            ${renderZone('z-footer')}
+          `;
+        }
+      },
+      product: {
+        url: 'https://its-exam-prep.dev/news/product-launch.html',
+        tags: ['<section>', '<time>', '<mark>', '<figcaption>', '<details>', '<summary>'],
+        zones: [
+          {
+            id: 'p-section',
+            title: 'Thematic Feature Group',
+            desc: 'Groups the "Product Specifications & Announcement" chapter with its own heading.',
+            expected: '<section>',
+            explanation: '<section> groups thematically related content, typically starting with a heading (<h2>–<h6>).'
+          },
+          {
+            id: 'p-time',
+            title: 'Machine-Readable Publish Date',
+            desc: 'Displays "Nov 28, 2026" while encoding datetime="2026-11-28" for browsers.',
+            expected: '<time>',
+            explanation: '<time datetime="..."> provides a standardized machine-readable date/time value.'
+          },
+          {
+            id: 'p-mark',
+            title: 'Highlighted Promo Keyword',
+            desc: 'Calls visual relevance to the phrase "40% Student Discount" inside the announcement.',
+            expected: '<mark>',
+            explanation: '<mark> highlights text of special relevance in the current reading or search context.'
+          },
+          {
+            id: 'p-figcaption',
+            title: 'Product Photo Caption',
+            desc: 'Text directly inside <figure> describing the product photo above it.',
+            expected: '<figcaption>',
+            explanation: '<figcaption> provides the official caption for its parent <figure> element.'
+          },
+          {
+            id: 'p-details',
+            title: 'Collapsible FAQ Widget',
+            desc: 'Native expandable container that hides/reveals warranty terms without JavaScript.',
+            expected: '<details>',
+            explanation: '<details> creates an interactive disclosure box that users can toggle open or closed.'
+          },
+          {
+            id: 'p-summary',
+            title: 'Clickable FAQ Heading',
+            desc: 'The visible title bar ("View Warranty & Shipping Specs") inside the collapsible widget.',
+            expected: '<summary>',
+            explanation: '<summary> defines the visible clickable label for a parent <details> element.'
+          }
+        ],
+        renderHTML(renderZone) {
+          return `
+            ${renderZone('p-section', `
+              <div class="wireframe-columns">
+                <div class="nested-stack">
+                  ${renderZone('p-time')}
+                  ${renderZone('p-mark')}
+                </div>
+                <div style="border: 1px solid var(--border-subtle); border-radius: 10px; padding: 12px; background: rgba(11,15,23,0.6);">
+                  <div class="mono" style="font-size: 0.76rem; color: var(--text-muted); margin-bottom: 8px;">&lt;figure&gt; [Product Photo]</div>
+                  ${renderZone('p-figcaption')}
+                </div>
+              </div>
+              <div class="nested-stack" style="margin-top: 12px;">
+                ${renderZone('p-details', `
+                  <div class="nested-stack">
+                    ${renderZone('p-summary')}
+                  </div>
+                `)}
+              </div>
+            `)}
+          `;
+        }
+      }
+    };
+
+    /* ==========================================================================
+       DATA: QUICK REVIEW FLASHCARDS (32 CORE ITS TAGS)
+       ========================================================================== */
+    const FLASHCARDS = [
+      // Semantics
+      { id: 'c1', category: 'Semantics', tag: '<header>', purpose: 'Introductory content for a page or section (logo, title, nav). Can appear multiple times per page.', attrs: ['id', 'class', 'role'], code: '<header>\n  <h1>ITS Study Portal</h1>\n</header>' },
+      { id: 'c2', category: 'Semantics', tag: '<nav>', purpose: 'Defines a block of major navigation links (main menu, breadcrumbs, table of contents).', attrs: ['aria-label'], code: '<nav aria-label="Main">\n  <a href="/home">Home</a>\n</nav>' },
+      { id: 'c3', category: 'Semantics', tag: '<main>', purpose: 'Wraps the dominant, unique content of the <body>. Only one visible <main> per page.', attrs: ['id'], code: '<main>\n  <h1>Exam Objectives</h1>\n</main>' },
+      { id: 'c4', category: 'Semantics', tag: '<section>', purpose: 'Groups thematically related content, usually accompanied by a heading (<h2>–<h6>).', attrs: ['id', 'aria-labelledby'], code: '<section>\n  <h2>Chapter 1: Semantics</h2>\n  <p>...</p>\n</section>' },
+      { id: 'c5', category: 'Semantics', tag: '<article>', purpose: 'Self-contained, independently distributable content (blog post, news item, user comment).', attrs: ['id'], code: '<article>\n  <h2>New HTML5 Guide</h2>\n  <p>Published today...</p>\n</article>' },
+      { id: 'c6', category: 'Semantics', tag: '<aside>', purpose: 'Content tangentially related to the surrounding content (sidebars, pull quotes, related links).', attrs: ['aria-label'], code: '<aside>\n  <h3>Related Topics</h3>\n</aside>' },
+      { id: 'c7', category: 'Semantics', tag: '<footer>', purpose: 'Closing information for a page or section (copyright, author info, sitemap links).', attrs: ['id'], code: '<footer>\n  <p>&copy; 2026 HTML5 Arena</p>\n</footer>' },
+      { id: 'c8', category: 'Semantics', tag: '<figure> / <figcaption>', purpose: 'Wraps self-contained media (image, chart, code) with an optional descriptive caption.', attrs: ['none (semantic)'], code: '<figure>\n  <img src="chart.png" alt="Scores">\n  <figcaption>Pass Rates</figcaption>\n</figure>' },
+      { id: 'c9', category: 'Semantics', tag: '<details> / <summary>', purpose: 'Creates a native collapsible disclosure widget without JavaScript; <summary> is its clickable title.', attrs: ['open'], code: '<details open>\n  <summary>Exam Tip</summary>\n  <p>Always include alt text!</p>\n</details>' },
+      { id: 'c10', category: 'Semantics', tag: '<mark>', purpose: 'Highlights text for reference or relevance (such as search term matches).', attrs: ['class'], code: '<p>Review <mark>semantic</mark> tags.</p>' },
+      { id: 'c11', category: 'Semantics', tag: '<time>', purpose: 'Encodes a human-readable date/time with a machine-readable datetime attribute.', attrs: ['datetime'], code: '<time datetime="2026-11-28">Nov 28</time>' },
+
+      // Multimedia
+      { id: 'c12', category: 'Multimedia', tag: '<video>', purpose: 'Embeds video playback natively in the browser without plugins.', attrs: ['controls', 'poster', 'autoplay', 'muted', 'loop', 'width'], code: '<video controls poster="thumb.jpg">\n  <source src="clip.mp4" type="video/mp4">\n</video>' },
+      { id: 'c13', category: 'Multimedia', tag: '<audio>', purpose: 'Embeds sound/audio playback natively in the browser.', attrs: ['controls', 'autoplay', 'muted', 'loop', 'preload'], code: '<audio controls>\n  <source src="ep1.mp3" type="audio/mpeg">\n</audio>' },
+      { id: 'c14', category: 'Multimedia', tag: '<source>', purpose: 'Specifies multiple media resources for <video>, <audio>, or <picture> for format/viewport fallback.', attrs: ['src', 'type', 'srcset', 'media'], code: '<source src="movie.webm" type="video/webm">' },
+      { id: 'c15', category: 'Multimedia', tag: '<track>', purpose: 'Adds timed text tracks (subtitles, closed captions, chapters in .vtt) to <video> or <audio>.', attrs: ['src', 'kind', 'srclang', 'label', 'default'], code: '<track src="en.vtt" kind="captions" srclang="en" label="English">' },
+      { id: 'c16', category: 'Multimedia', tag: '<canvas>', purpose: 'Pixel-based (raster) drawing surface scripted with JavaScript for games, charts, and animations.', attrs: ['width', 'height', 'id'], code: '<canvas id="stage" width="400" height="200">\n  Canvas not supported.\n</canvas>' },
+      { id: 'c17', category: 'Multimedia', tag: '<svg>', purpose: 'Resolution-independent XML vector graphics that scale cleanly and can be styled with CSS.', attrs: ['width', 'height', 'viewBox'], code: '<svg viewBox="0 0 100 100">\n  <circle cx="50" cy="50" r="40" />\n</svg>' },
+      { id: 'c18', category: 'Multimedia', tag: '<picture>', purpose: 'Responsive image container allowing different image files per screen size, with a mandatory <img> fallback.', attrs: ['(uses <source> + <img>)'], code: '<picture>\n  <source media="(min-width:800px)" srcset="lg.jpg">\n  <img src="sm.jpg" alt="Banner">\n</picture>' },
+      { id: 'c19', category: 'Multimedia', tag: '<map> / <area>', purpose: 'Creates clickable geometric hotspots on an image linked via <img usemap="#name">.', attrs: ['name', 'shape', 'coords', 'href', 'alt'], code: '<map name="m1">\n  <area shape="circle" coords="50,50,25" href="info.html" alt="Info">\n</map>' },
+      { id: 'c20', category: 'Multimedia', tag: '<iframe>', purpose: 'Embeds an external HTML document inside a nested frame on the current page.', attrs: ['src', 'title', 'width', 'height', 'sandbox'], code: '<iframe src="https://example.com" title="Demo" sandbox></iframe>' },
+
+      // Forms & Tables
+      { id: 'c21', category: 'FormsTables', tag: '<fieldset> / <legend>', purpose: 'Groups related form inputs visually and semantically; <legend> provides the group title.', attrs: ['disabled', 'name'], code: '<fieldset>\n  <legend>Account</legend>\n  <input type="text">\n</fieldset>' },
+      { id: 'c22', category: 'FormsTables', tag: '<datalist>', purpose: 'Provides autocomplete suggestions for an <input> linked via list="id" while still allowing custom typing.', attrs: ['id (matches input list)'], code: '<input list="os">\n<datalist id="os">\n  <option value="Linux">\n</datalist>' },
+      { id: 'c23', category: 'FormsTables', tag: '<label>', purpose: 'Defines an accessible caption for a form control; clicking it focuses the linked input.', attrs: ['for (matches input id)'], code: '<label for="pwd">Password</label>\n<input id="pwd" type="password">' },
+      { id: 'c24', category: 'FormsTables', tag: '<optgroup>', purpose: 'Groups related <option> items under a labeled subheading inside a <select> dropdown.', attrs: ['label', 'disabled'], code: '<select>\n  <optgroup label="Frontend">\n    <option>HTML5</option>\n  </optgroup>\n</select>' },
+      { id: 'c25', category: 'FormsTables', tag: '<output>', purpose: 'Displays the result of a form calculation or script action.', attrs: ['name', 'for'], code: '<output name="sum" for="x y">100</output>' },
+      { id: 'c26', category: 'FormsTables', tag: '<thead> / <tbody> / <tfoot>', purpose: 'Structurally separates table header, body, and summary footer rows for styling and pagination.', attrs: ['class'], code: '<table>\n  <thead><tr><th scope="col">Item</th></tr></thead>\n  <tbody><tr><td>Book</td></tr></tbody>\n</table>' },
+      { id: 'c27', category: 'FormsTables', tag: '<caption> & <th scope>', purpose: '<caption> titles a <table>; <th scope="col|row"> links header cells to data cells for screen readers.', attrs: ['scope="col"', 'scope="row"', 'colspan', 'rowspan'], code: '<table>\n  <caption>Scores</caption>\n  <tr><th scope="col">Name</th></tr>\n</table>' },
+      { id: 'c28', category: 'FormsTables', tag: '<dl> / <dt> / <dd>', purpose: 'Description List (<dl>) pairing terms (<dt>) with their definitions/details (<dd>).', attrs: ['none (semantic)'], code: '<dl>\n  <dt>HTML</dt>\n  <dd>HyperText Markup Language</dd>\n</dl>' },
+
+      // Metadata & Core
+      { id: 'c29', category: 'MetadataCore', tag: '<!DOCTYPE html>', purpose: 'First-line declaration instructing browsers to render in HTML5 Standards Mode.', attrs: ['none (declaration)'], code: '<!DOCTYPE html>\n<html lang="en">' },
+      { id: 'c30', category: 'MetadataCore', tag: '<meta>', purpose: 'Provides document metadata such as character encoding (UTF-8), viewport settings, and SEO descriptions.', attrs: ['charset', 'name', 'content'], code: '<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">' },
+      { id: 'c31', category: 'MetadataCore', tag: '<link> & <base>', purpose: '<link> connects external stylesheets/icons; <base> sets a default base URL/target for all relative links.', attrs: ['rel', 'href', 'target'], code: '<link rel="stylesheet" href="app.css">\n<base href="https://site.dev/" target="_blank">' },
+      { id: 'c32', category: 'MetadataCore', tag: '<noscript>', purpose: 'Displays fallback content when the user’s browser disables or does not support JavaScript.', attrs: ['none'], code: '<noscript>\n  <p>JavaScript is required for this app.</p>\n</noscript>' },
+      { id: 'c33', category: 'MetadataCore', tag: '<strong> / <em>', purpose: '<strong> marks strong importance (bold); <em> marks verbal stress emphasis (italic). Distinct from stylistic <b> and <i>.', attrs: ['none'], code: '<p><strong>Warning:</strong> Save <em>before</em> exiting.</p>' },
+      { id: 'c34', category: 'MetadataCore', tag: '<abbr> & <blockquote>', purpose: '<abbr title="..."> defines an abbreviation; <blockquote> marks an extended external quotation.', attrs: ['title', 'cite'], code: '<abbr title="Cascading Style Sheets">CSS</abbr>\n<blockquote cite="https://w3.org">Web standards...</blockquote>' }
+    ];
+
+    /* ==========================================================================
+       APP NAVIGATION & SOUND TOGGLE
+       ========================================================================== */
+    const navTabs = document.querySelectorAll('.nav-tab');
+    const modeSections = document.querySelectorAll('.mode-section');
+
+    navTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.mode;
+        navTabs.forEach(t => t.classList.toggle('active', t === tab));
+        modeSections.forEach(sec => sec.classList.toggle('active', sec.id === `mode-${target}`));
+        playTone('click');
+        if (target !== 'quiz') stopQuizTimer();
+        else if (quizState.timedMode && !quizState.answered && !quizState.finished) startQuizTimer();
+      });
+    });
+
+    const soundToggleBtn = document.getElementById('soundToggleBtn');
+    soundToggleBtn.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      soundToggleBtn.classList.toggle('active', soundEnabled);
+      soundToggleBtn.innerHTML = soundEnabled ? '&#128266;' : '&#128263;';
+      showToast(soundEnabled ? 'Sound effects ON' : 'Sound effects OFF');
+    });
+
+    /* ==========================================================================
+       MODE 1: EXAM QUIZ LOGIC
+       ========================================================================== */
+    const quizState = {
+      category: 'All',
+      timedMode: false,
+      roundLength: 10, // 10 or 'ALL'
+      questions: [],
+      index: 0,
+      score: 0,
+      correctCount: 0,
+      answeredCount: 0,
+      streak: 0,
+      bestStreak: 0,
+      missed: [],
+      answered: false,
+      finished: false,
+      timerInterval: null,
+      timeLeft: 15
+    };
+
+    const elQuizPills = document.querySelectorAll('#quizCategoryPills .pill');
+    const elStudyBtn = document.getElementById('studyModeBtn');
+    const elTimedBtn = document.getElementById('timedModeBtn');
+    const elLen10Btn = document.getElementById('len10Btn');
+    const elLenAllBtn = document.getElementById('lenAllBtn');
+
+    function startQuizRound(customPool = null) {
+      stopQuizTimer();
+      let pool = customPool
+        ? [...customPool]
+        : QUIZ_QUESTIONS.filter(q => quizState.category === 'All' || q.category === quizState.category);
+
+      pool = shuffleArray(pool);
+      if (!customPool && quizState.roundLength !== 'ALL') {
+        pool = pool.slice(0, Math.min(quizState.roundLength, pool.length));
+      }
+
+      quizState.questions = pool;
+      quizState.index = 0;
+      quizState.score = 0;
+      quizState.correctCount = 0;
+      quizState.answeredCount = 0;
+      quizState.streak = 0;
+      quizState.bestStreak = 0;
+      quizState.missed = [];
+      quizState.answered = false;
+      quizState.finished = false;
+
+      document.getElementById('quizCardPanel').style.display = 'block';
+      document.getElementById('quizSummaryPanel').style.display = 'none';
+      updateQuizStats();
+      renderQuizQuestion();
+    }
+
+    function updateQuizStats() {
+      document.getElementById('statScore').textContent = quizState.score;
+      const acc = quizState.answeredCount === 0
+        ? 100
+        : Math.round((quizState.correctCount / quizState.answeredCount) * 100);
+      document.getElementById('statAccuracy').textContent = `${acc}%`;
+      document.getElementById('statStreak').innerHTML = `${quizState.streak} &#128293;`;
+      const total = quizState.questions.length || 1;
+      const currentNum = Math.min(quizState.index + 1, total);
+      document.getElementById('statProgress').textContent = `${currentNum} / ${total}`;
+      document.getElementById('quizProgressBar').style.width = `${(quizState.answeredCount / total) * 100}%`;
+    }
+
+    function renderQuizQuestion() {
+      stopQuizTimer();
+      quizState.answered = false;
+      const q = quizState.questions[quizState.index];
+      if (!q) return showQuizSummary();
+
+      document.getElementById('qCategoryBadge').textContent = CATEGORY_LABELS[q.category] || q.category;
+      document.getElementById('qPrompt').textContent = q.prompt;
+
+      const codeContainer = document.getElementById('qCodeContainer');
+      const codeBox = document.getElementById('qCodeBox');
+      if (q.code) {
+        codeContainer.style.display = 'block';
+        codeBox.innerHTML = highlightHTML(q.code);
+      } else {
+        codeContainer.style.display = 'none';
+      }
+
+      const optionsGrid = document.getElementById('qOptionsGrid');
+      optionsGrid.innerHTML = '';
+      const shuffledOpts = shuffleArray(q.options);
+      const keys = ['A', 'B', 'C', 'D'];
+
+      shuffledOpts.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.dataset.value = opt;
+        btn.innerHTML = `
+          <span class="option-key">${keys[idx]}</span>
+          <span class="option-label ${q.plainOptions ? 'plain' : ''}"></span>
+        `;
+        btn.querySelector('.option-label').textContent = opt;
+        btn.addEventListener('click', () => handleQuizAnswer(opt, btn));
+        optionsGrid.appendChild(btn);
+      });
+
+      const feedbackBox = document.getElementById('qFeedbackBox');
+      feedbackBox.className = 'feedback-box';
+
+      const timerTrack = document.getElementById('timerTrack');
+      const timerBadge = document.getElementById('timerBadge');
+      if (quizState.timedMode) {
+        timerTrack.classList.add('visible');
+        timerBadge.style.display = 'inline-block';
+        startQuizTimer();
+      } else {
+        timerTrack.classList.remove('visible');
+        timerBadge.style.display = 'none';
+      }
+
+      updateQuizStats();
+    }
+
+    function startQuizTimer() {
+      stopQuizTimer();
+      quizState.timeLeft = 15.0;
+      updateTimerVisual();
+      quizState.timerInterval = setInterval(() => {
+        quizState.timeLeft = Math.max(0, quizState.timeLeft - 0.1);
+        updateTimerVisual();
+        if (quizState.timeLeft <= 0) {
+          stopQuizTimer();
+          handleQuizAnswer(null, null, true);
+        }
+      }, 100);
+    }
+
+    function stopQuizTimer() {
+      if (quizState.timerInterval) {
+        clearInterval(quizState.timerInterval);
+        quizState.timerInterval = null;
+      }
+    }
+
+    function updateTimerVisual() {
+      const pct = (quizState.timeLeft / 15) * 100;
+      const fill = document.getElementById('timerFill');
+      const badge = document.getElementById('timerBadge');
+      fill.style.width = `${pct}%`;
+      badge.textContent = `${Math.ceil(quizState.timeLeft)}s`;
+
+      fill.classList.remove('warn', 'danger');
+      if (quizState.timeLeft <= 4) {
+        fill.classList.add('danger');
+        badge.style.color = 'var(--rose)';
+      } else if (quizState.timeLeft <= 8) {
+        fill.classList.add('warn');
+        badge.style.color = 'var(--val-amber)';
+      } else {
+        badge.style.color = 'var(--emerald)';
+      }
+    }
+
+    function handleQuizAnswer(selectedValue, clickedBtn, timedOut = false) {
+      if (quizState.answered) return;
+      quizState.answered = true;
+      stopQuizTimer();
+
+      const q = quizState.questions[quizState.index];
+      const isCorrect = !timedOut && selectedValue === q.answer;
+      quizState.answeredCount++;
+
+      const allBtns = document.querySelectorAll('#qOptionsGrid .option-btn');
+      allBtns.forEach(btn => {
+        btn.disabled = true;
+        if (btn.dataset.value === q.answer) {
+          btn.classList.add('correct');
+        } else if (btn === clickedBtn && !isCorrect) {
+          btn.classList.add('incorrect');
+        }
+      });
+
+      const feedbackBox = document.getElementById('qFeedbackBox');
+      const feedbackTitle = document.getElementById('qFeedbackTitle');
+      const feedbackTag = document.getElementById('qFeedbackTag');
+      const feedbackTip = document.getElementById('qFeedbackTip');
+      const nextBtn = document.getElementById('nextQuestionBtn');
+
+      if (isCorrect) {
+        quizState.correctCount++;
+        quizState.streak++;
+        if (quizState.streak > quizState.bestStreak) quizState.bestStreak = quizState.streak;
+        const speedBonus = quizState.timedMode ? Math.round(quizState.timeLeft * 5) : 0;
+        const streakBonus = Math.min(quizState.streak - 1, 5) * 15;
+        const gained = 100 + speedBonus + streakBonus;
+        quizState.score += gained;
+
+        feedbackBox.className = 'feedback-box visible correct';
+        feedbackTitle.innerHTML = `&#10003; Correct! +${gained} pts`;
+        playTone('correct');
+      } else {
+        quizState.streak = 0;
+        quizState.missed.push(q);
+        feedbackBox.className = 'feedback-box visible incorrect';
+        feedbackTitle.innerHTML = timedOut
+          ? `&#9201; Time's Up! Correct answer: ${escapeHtml(q.answer)}`
+          : `&#10007; Incorrect — Correct answer: ${escapeHtml(q.answer)}`;
+        playTone('incorrect');
+      }
+
+      feedbackTag.textContent = `Topic: ${q.tag}`;
+      feedbackTip.innerHTML = `<strong>ITS Exam Tip:</strong> ${escapeHtml(q.tip)}`;
+      nextBtn.innerHTML = quizState.index + 1 >= quizState.questions.length
+        ? 'View Summary &#8594;'
+        : 'Next Question &#8594;';
+
+      updateQuizStats();
+    }
+
+    function showQuizSummary() {
+      stopQuizTimer();
+      quizState.finished = true;
+      document.getElementById('quizCardPanel').style.display = 'none';
+      document.getElementById('quizSummaryPanel').style.display = 'block';
+
+      const total = quizState.questions.length || 1;
+      const acc = Math.round((quizState.correctCount / total) * 100);
+      const ring = document.getElementById('summaryAccuracyRing');
+      ring.textContent = `${acc}%`;
+      ring.style.borderColor = acc >= 70 ? 'var(--emerald)' : 'var(--val-amber)';
+      ring.style.color = acc >= 70 ? 'var(--emerald)' : 'var(--val-amber)';
+
+      document.getElementById('summaryHeadline').textContent =
+        acc >= 85 ? 'ITS Certification Ready!' :
+        acc >= 70 ? 'Solid Passing Pace!' :
+        'Keep Practicing — Review Missed Tags!';
+      document.getElementById('summarySubtext').textContent =
+        `You answered ${quizState.correctCount} out of ${total} questions correctly in ${quizState.timedMode ? 'Timed Mode' : 'Study Mode'}.`;
+
+      document.getElementById('sumScore').textContent = quizState.score;
+      document.getElementById('sumCorrect').textContent = `${quizState.correctCount}/${total}`;
+      document.getElementById('sumStreak').textContent = quizState.bestStreak;
+      document.getElementById('sumMissedCount').textContent = quizState.missed.length;
+
+      // Record quiz stats & missed tags into progress and sync to cloud
+      const qProg = accountState.progress.quiz;
+      qProg.quizzesTaken += 1;
+      qProg.totalCorrect += quizState.correctCount;
+      qProg.totalAnswered += total;
+      if (quizState.score > qProg.highScore) qProg.highScore = quizState.score;
+      if (quizState.bestStreak > qProg.bestStreak) qProg.bestStreak = quizState.bestStreak;
+
+      const missedSet = new Set(qProg.missedIds || []);
+      quizState.questions.forEach(q => {
+        const wasMissed = quizState.missed.some(m => m.id === q.id);
+        if (wasMissed) missedSet.add(q.id);
+        else missedSet.delete(q.id);
+      });
+      qProg.missedIds = Array.from(missedSet);
+      markProgressChanged();
+
+      const retryMissedBtn = document.getElementById('retryMissedBtn');
+      const missedSection = document.getElementById('missedSection');
+      const missedList = document.getElementById('missedList');
+
+      if (quizState.missed.length > 0) {
+        retryMissedBtn.style.display = 'inline-flex';
+        missedSection.style.display = 'block';
+        missedList.innerHTML = '';
+        quizState.missed.forEach(item => {
+          const div = document.createElement('div');
+          div.className = 'missed-item';
+          div.innerHTML = `
+            <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+              <span class="tag-chip"></span>
+              <span style="font-size:0.76rem; color:var(--text-muted);">${CATEGORY_LABELS[item.category]}</span>
+            </div>
+            <div style="font-size:0.88rem; color:var(--text-primary); margin-bottom:4px;"></div>
+            <div style="font-size:0.82rem; color:var(--text-secondary);"></div>
+          `;
+          div.querySelector('.tag-chip').textContent = item.tag;
+          div.children[1].textContent = item.prompt;
+          div.children[2].textContent = `ITS Tip: ${item.tip}`;
+          missedList.appendChild(div);
+        });
+      } else {
+        retryMissedBtn.style.display = 'none';
+        missedSection.style.display = 'none';
+      }
+    }
+
+    // Quiz event listeners
+    elQuizPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        elQuizPills.forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        quizState.category = pill.dataset.cat;
+        startQuizRound();
+      });
+    });
+
+    elStudyBtn.addEventListener('click', () => {
+      quizState.timedMode = false;
+      elStudyBtn.classList.add('active');
+      elTimedBtn.classList.remove('active');
+      startQuizRound();
+    });
+
+    elTimedBtn.addEventListener('click', () => {
+      quizState.timedMode = true;
+      elTimedBtn.classList.add('active');
+      elStudyBtn.classList.remove('active');
+      startQuizRound();
+    });
+
+    elLen10Btn.addEventListener('click', () => {
+      quizState.roundLength = 10;
+      elLen10Btn.classList.add('active');
+      elLenAllBtn.classList.remove('active');
+      startQuizRound();
+    });
+
+    elLenAllBtn.addEventListener('click', () => {
+      quizState.roundLength = 'ALL';
+      elLenAllBtn.classList.add('active');
+      elLen10Btn.classList.remove('active');
+      startQuizRound();
+    });
+
+    document.getElementById('nextQuestionBtn').addEventListener('click', () => {
+      quizState.index++;
+      if (quizState.index >= quizState.questions.length) {
+        showQuizSummary();
+      } else {
+        renderQuizQuestion();
+      }
+    });
+
+    document.getElementById('playAgainBtn').addEventListener('click', () => startQuizRound());
+    document.getElementById('retryMissedBtn').addEventListener('click', () => {
+      if (quizState.missed.length > 0) startQuizRound(quizState.missed);
+    });
+
+    /* ==========================================================================
+       MODE 2: SEMANTIC LAYOUT BUILDER LOGIC
+       ========================================================================== */
+    const builderState = {
+      challengeKey: 'blog',
+      selectedTag: null,
+      placements: {}, // { zoneId: '<header>' }
+      checked: false
+    };
+
+    function loadBuilderChallenge(key) {
+      builderState.challengeKey = key;
+      builderState.selectedTag = null;
+      builderState.placements = {};
+      builderState.checked = false;
+
+      document.getElementById('builderResultsPanel').classList.remove('visible');
+      renderBuilder();
+    }
+
+    function renderBuilder() {
+      const challenge = BUILDER_CHALLENGES[builderState.challengeKey];
+      document.getElementById('wireframeUrl').textContent = challenge.url;
+
+      // Render Tag Bank
+      const bankList = document.getElementById('tagBankList');
+      bankList.innerHTML = '';
+      const usedTags = Object.values(builderState.placements);
+
+      challenge.tags.forEach(tag => {
+        const isUsed = usedTags.includes(tag);
+        const btn = document.createElement('button');
+        btn.className = 'bank-tag';
+        if (builderState.selectedTag === tag) btn.classList.add('selected');
+        if (isUsed) btn.classList.add('used');
+        btn.draggable = true;
+        btn.innerHTML = `<span></span><span style="font-size:0.72rem; color:var(--text-muted);">${isUsed ? 'Placed' : 'Drag / Click'}</span>`;
+        btn.querySelector('span').textContent = tag;
+
+        btn.addEventListener('click', () => {
+          builderState.selectedTag = builderState.selectedTag === tag ? null : tag;
+          playTone('click');
+          renderBuilder();
+        });
+
+        btn.addEventListener('dragstart', e => {
+          e.dataTransfer.setData('text/plain', tag);
+          builderState.selectedTag = tag;
+        });
+
+        bankList.appendChild(btn);
+      });
+
+      // Render Wireframe Zones
+      const zoneMap = {};
+      challenge.zones.forEach(z => zoneMap[z.id] = z);
+
+      const renderZone = (zoneId, innerHtml = '') => {
+        const z = zoneMap[zoneId];
+        const placed = builderState.placements[zoneId];
+        let stateClass = placed ? 'filled' : '';
+        if (builderState.checked) {
+          stateClass = placed === z.expected ? 'correct' : 'incorrect';
+        }
+        return `
+          <div class="drop-zone ${stateClass}" data-zone="${zoneId}">
+            <div class="zone-top">
+              <div>
+                <div class="zone-title">${escapeHtml(z.title)}</div>
+                <div class="zone-desc">${escapeHtml(z.desc)}</div>
+              </div>
+              <div class="zone-slot">${placed ? escapeHtml(placed) : 'Drop / Click Tag'}</div>
+            </div>
+            ${innerHtml}
+          </div>
+        `;
+      };
+
+      const canvas = document.getElementById('wireframeCanvas');
+      canvas.innerHTML = challenge.renderHTML(renderZone);
+
+      // Attach click & drag/drop handlers (stopping propagation for nested zones!)
+      canvas.querySelectorAll('.drop-zone').forEach(zoneEl => {
+        const zoneId = zoneEl.dataset.zone;
+
+        zoneEl.addEventListener('click', e => {
+          e.stopPropagation();
+          builderState.checked = false;
+          document.getElementById('builderResultsPanel').classList.remove('visible');
+
+          if (builderState.selectedTag) {
+            placeTagInZone(zoneId, builderState.selectedTag);
+            builderState.selectedTag = null;
+          } else if (builderState.placements[zoneId]) {
+            delete builderState.placements[zoneId];
+            playTone('click');
+            renderBuilder();
+          } else {
+            showToast('Select a tag from the Tag Bank first!');
+          }
+        });
+
+        zoneEl.addEventListener('dragover', e => {
+          e.preventDefault();
+          e.stopPropagation();
+          zoneEl.classList.add('drag-over');
+        });
+
+        zoneEl.addEventListener('dragleave', e => {
+          e.stopPropagation();
+          zoneEl.classList.remove('drag-over');
+        });
+
+        zoneEl.addEventListener('drop', e => {
+          e.preventDefault();
+          e.stopPropagation();
+          zoneEl.classList.remove('drag-over');
+          const droppedTag = e.dataTransfer.getData('text/plain');
+          if (droppedTag) {
+            builderState.checked = false;
+            document.getElementById('builderResultsPanel').classList.remove('visible');
+            placeTagInZone(zoneId, droppedTag);
+            builderState.selectedTag = null;
+          }
+        });
+      });
+    }
+
+    function placeTagInZone(zoneId, tag) {
+      // Remove tag from any previous zone so each tag is uniquely placed
+      Object.keys(builderState.placements).forEach(zKey => {
+        if (builderState.placements[zKey] === tag) {
+          delete builderState.placements[zKey];
+        }
+      });
+      builderState.placements[zoneId] = tag;
+      playTone('click');
+      renderBuilder();
+    }
+
+    document.getElementById('checkBuilderBtn').addEventListener('click', () => {
+      const challenge = BUILDER_CHALLENGES[builderState.challengeKey];
+      builderState.checked = true;
+      renderBuilder();
+
+      let correct = 0;
+      const expContainer = document.getElementById('builderExplanations');
+      expContainer.innerHTML = '';
+
+      challenge.zones.forEach(z => {
+        const placed = builderState.placements[z.id];
+        const isOk = placed === z.expected;
+        if (isOk) correct++;
+
+        const card = document.createElement('div');
+        card.className = `zone-exp-card ${isOk ? 'ok' : 'err'}`;
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:5px;">
+            <strong style="color:var(--text-primary);">${escapeHtml(z.title)}</strong>
+            <span class="tag-chip">${escapeHtml(z.expected)}</span>
+          </div>
+          <div style="color:${isOk ? 'var(--emerald)' : 'var(--rose)'}; font-weight:600; margin-bottom:4px;">
+            ${isOk ? '&#10003; Placed correctly' : `&#10007; You placed: ${placed ? escapeHtml(placed) : '(empty)'}`}
+          </div>
+          <div style="color:var(--text-secondary);">${escapeHtml(z.explanation)}</div>
+        `;
+        expContainer.appendChild(card);
+      });
+
+      const total = challenge.zones.length;
+      const badge = document.getElementById('builderScoreBadge');
+      badge.textContent = `${correct} / ${total} Correct`;
+      badge.style.color = correct === total ? 'var(--emerald)' : 'var(--val-amber)';
+
+      document.getElementById('builderResultTitle').textContent =
+        correct === total ? 'Perfect Semantic Structure!' : 'Review Your Semantic Zones';
+      document.getElementById('builderResultsPanel').classList.add('visible');
+
+      // Record Semantic Layout Builder best score & completion
+      const bProg = accountState.progress.builder;
+      if (builderState.challengeKey === 'blog') {
+        if (correct > bProg.blogBest) bProg.blogBest = correct;
+        if (correct === total) bProg.blogCompleted = true;
+      } else if (builderState.challengeKey === 'product') {
+        if (correct > bProg.productBest) bProg.productBest = correct;
+        if (correct === total) bProg.productCompleted = true;
+      }
+      markProgressChanged();
+
+      playTone(correct === total ? 'correct' : 'incorrect');
+    });
+
+    document.getElementById('resetBuilderBtn').addEventListener('click', () => {
+      loadBuilderChallenge(builderState.challengeKey);
+      showToast('Wireframe reset');
+    });
+
+    document.querySelectorAll('#builderChallengePills .pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('#builderChallengePills .pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        loadBuilderChallenge(pill.dataset.challenge);
+      });
+    });
+
+    /* ==========================================================================
+       MODE 3: QUICK REVIEW CARDS LOGIC
+       ========================================================================== */
+    let cardMastery = accountState.progress.flashcards; // { cardId: 'mastered' | 'review' }
+
+    const cardState = {
+      category: 'All',
+      deck: [...FLASHCARDS],
+      index: 0,
+      flipped: false
+    };
+
+    function saveMastery() {
+      accountState.progress.flashcards = { ...cardMastery };
+      markProgressChanged();
+    }
+
+    function filterCardDeck() {
+      if (cardState.category === 'All') {
+        cardState.deck = [...FLASHCARDS];
+      } else if (cardState.category === 'ReviewOnly') {
+        cardState.deck = FLASHCARDS.filter(c => cardMastery[c.id] !== 'mastered');
+      } else {
+        cardState.deck = FLASHCARDS.filter(c => c.category === cardState.category);
+      }
+      cardState.index = 0;
+      cardState.flipped = false;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      // Update overall mastery progress bar
+      const masteredCount = FLASHCARDS.filter(c => cardMastery[c.id] === 'mastered').length;
+      const totalAll = FLASHCARDS.length;
+      document.getElementById('masteryCountText').textContent = `${masteredCount} / ${totalAll} Mastered`;
+      document.getElementById('masteryProgressFill').style.width = `${Math.round((masteredCount / totalAll) * 100)}%`;
+
+      const cardEl = document.getElementById('flashcardEl');
+      cardEl.classList.toggle('flipped', cardState.flipped);
+
+      if (cardState.deck.length === 0) {
+        document.getElementById('cardCounterText').textContent = '0 of 0';
+        document.getElementById('cardFrontCat').textContent = 'Complete';
+        document.getElementById('cardFrontTag').textContent = 'All Mastered!';
+        document.getElementById('cardStatusBadge').textContent = '100%';
+        document.getElementById('cardStatusBadge').className = 'card-status-badge mastered';
+        document.getElementById('cardBackTag').textContent = 'Great Job!';
+        document.getElementById('cardBackPurpose').textContent = 'You have mastered every tag in this filter. Switch back to "All Tags" or reset progress to study again.';
+        document.getElementById('cardBackAttrs').innerHTML = '';
+        document.getElementById('cardBackCode').innerHTML = highlightHTML('<!-- Ready for the ITS HTML5 Exam! -->');
+        return;
+      }
+
+      const card = cardState.deck[cardState.index];
+      document.getElementById('cardCounterText').textContent = `Card ${cardState.index + 1} of ${cardState.deck.length}`;
+      document.getElementById('cardFrontCat').textContent = CATEGORY_LABELS[card.category] || card.category;
+      document.getElementById('cardFrontTag').textContent = card.tag;
+
+      const status = cardMastery[card.id];
+      const badge = document.getElementById('cardStatusBadge');
+      if (status === 'mastered') {
+        badge.textContent = 'Mastered';
+        badge.className = 'card-status-badge mastered';
+      } else if (status === 'review') {
+        badge.textContent = 'Review Again';
+        badge.className = 'card-status-badge review';
+      } else {
+        badge.textContent = 'Unseen';
+        badge.className = 'card-status-badge';
+      }
+
+      document.getElementById('cardBackTag').textContent = card.tag;
+      document.getElementById('cardBackPurpose').textContent = card.purpose;
+
+      const attrsBox = document.getElementById('cardBackAttrs');
+      attrsBox.innerHTML = '';
+      card.attrs.forEach(a => {
+        const span = document.createElement('span');
+        span.className = 'attr-chip';
+        span.textContent = a;
+        attrsBox.appendChild(span);
+      });
+
+      document.getElementById('cardBackCode').innerHTML = highlightHTML(card.code);
+    }
+
+    const flashcardEl = document.getElementById('flashcardEl');
+    flashcardEl.addEventListener('click', () => {
+      cardState.flipped = !cardState.flipped;
+      flashcardEl.classList.toggle('flipped', cardState.flipped);
+      playTone('click');
+    });
+
+    document.getElementById('prevCardBtn').addEventListener('click', () => {
+      if (!cardState.deck.length) return;
+      cardState.index = (cardState.index - 1 + cardState.deck.length) % cardState.deck.length;
+      cardState.flipped = false;
+      renderFlashcard();
+    });
+
+    document.getElementById('nextCardBtn').addEventListener('click', () => {
+      if (!cardState.deck.length) return;
+      cardState.index = (cardState.index + 1) % cardState.deck.length;
+      cardState.flipped = false;
+      renderFlashcard();
+    });
+
+    document.getElementById('markMasteredBtn').addEventListener('click', () => {
+      if (!cardState.deck.length) return;
+      const card = cardState.deck[cardState.index];
+      cardMastery[card.id] = 'mastered';
+      saveMastery();
+      playTone('correct');
+      showToast(`Marked ${card.tag} as Mastered`);
+      if (cardState.category === 'ReviewOnly') {
+        cardState.deck.splice(cardState.index, 1);
+        if (cardState.index >= cardState.deck.length) cardState.index = 0;
+      } else {
+        cardState.index = (cardState.index + 1) % cardState.deck.length;
+      }
+      cardState.flipped = false;
+      renderFlashcard();
+    });
+
+    document.getElementById('markReviewBtn').addEventListener('click', () => {
+      if (!cardState.deck.length) return;
+      const card = cardState.deck[cardState.index];
+      cardMastery[card.id] = 'review';
+      saveMastery();
+      playTone('click');
+      showToast(`Flagged ${card.tag} for Review`);
+      cardState.index = (cardState.index + 1) % cardState.deck.length;
+      cardState.flipped = false;
+      renderFlashcard();
+    });
+
+    document.getElementById('resetMasteryBtn').addEventListener('click', () => {
+      cardMastery = {};
+      saveMastery();
+      filterCardDeck();
+      showToast('Flashcard mastery reset');
+    });
+
+    document.querySelectorAll('#cardCategoryPills .pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('#cardCategoryPills .pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        cardState.category = pill.dataset.cat;
+        filterCardDeck();
+      });
+    });
+
+    // Keyboard shortcuts for Review Cards (Space to flip, Left/Right arrows)
+    document.addEventListener('keydown', e => {
+      const cardsActive = document.getElementById('mode-cards').classList.contains('active');
+      if (!cardsActive) return;
+      if (e.code === 'Space' && document.activeElement.tagName !== 'BUTTON') {
+        e.preventDefault();
+        cardState.flipped = !cardState.flipped;
+        flashcardEl.classList.toggle('flipped', cardState.flipped);
+        playTone('click');
+      } else if (e.code === 'ArrowRight') {
+        document.getElementById('nextCardBtn').click();
+      } else if (e.code === 'ArrowLeft') {
+        document.getElementById('prevCardBtn').click();
+      }
+    });
+
+    /* ==========================================================================
+       CLOUD SYNC, AUTHENTICATION & LEADERBOARD LOGIC
+       ========================================================================== */
+    function setSyncStatus(state, label) {
+      const pill = document.getElementById('syncIndicator');
+      const text = document.getElementById('syncText');
+      pill.className = `sync-pill ${state}`;
+      text.textContent = label;
+    }
+
+    function hasUnsavedSessionProgress() {
+      if (!accountState.sessionDirty) return false;
+      const p = accountState.progress;
+      return (
+        p.quiz.quizzesTaken > 0 ||
+        p.quiz.highScore > 0 ||
+        (p.quiz.missedIds && p.quiz.missedIds.length > 0) ||
+        p.builder.blogBest > 0 ||
+        p.builder.productBest > 0 ||
+        Object.keys(p.flashcards || {}).length > 0
+      );
+    }
+
+    function normalizeProgress(raw) {
+      const base = createEmptyProgress();
+      if (!raw || typeof raw !== 'object') return base;
+      const q = raw.quiz || {};
+      const b = raw.builder || {};
+      return {
+        quiz: {
+          highScore: Number(q.highScore) || 0,
+          bestStreak: Number(q.bestStreak) || 0,
+          quizzesTaken: Number(q.quizzesTaken) || 0,
+          totalCorrect: Number(q.totalCorrect) || 0,
+          totalAnswered: Number(q.totalAnswered) || 0,
+          missedIds: Array.isArray(q.missedIds) ? Array.from(new Set(q.missedIds)) : []
+        },
+        builder: {
+          blogBest: Number(b.blogBest) || 0,
+          blogCompleted: Boolean(b.blogCompleted),
+          productBest: Number(b.productBest) || 0,
+          productCompleted: Boolean(b.productCompleted)
+        },
+        flashcards: raw.flashcards && typeof raw.flashcards === 'object' ? { ...raw.flashcards } : {}
+      };
+    }
+
+    function mergeProgressData(cloudRaw, localRaw) {
+      const c = normalizeProgress(cloudRaw);
+      const l = normalizeProgress(localRaw);
+      const mergedCards = { ...c.flashcards };
+      Object.entries(l.flashcards).forEach(([id, status]) => {
+        if (mergedCards[id] !== 'mastered') {
+          mergedCards[id] = status;
+        }
+      });
+      return {
+        quiz: {
+          highScore: Math.max(c.quiz.highScore, l.quiz.highScore),
+          bestStreak: Math.max(c.quiz.bestStreak, l.quiz.bestStreak),
+          quizzesTaken: c.quiz.quizzesTaken + l.quiz.quizzesTaken,
+          totalCorrect: c.quiz.totalCorrect + l.quiz.totalCorrect,
+          totalAnswered: c.quiz.totalAnswered + l.quiz.totalAnswered,
+          missedIds: Array.from(new Set([...c.quiz.missedIds, ...l.quiz.missedIds]))
+        },
+        builder: {
+          blogBest: Math.max(c.builder.blogBest, l.builder.blogBest),
+          blogCompleted: c.builder.blogCompleted || l.builder.blogCompleted,
+          productBest: Math.max(c.builder.productBest, l.builder.productBest),
+          productCompleted: c.builder.productCompleted || l.builder.productCompleted
+        },
+        flashcards: mergedCards
+      };
+    }
+
+    function applyProgressToUI(progressObj) {
+      accountState.progress = normalizeProgress(progressObj);
+      cardMastery = accountState.progress.flashcards;
+      filterCardDeck();
+      updateAccountUI();
+    }
+
+    function getActiveProfileDocRef() {
+      if (!db || !currentAuthUser) return null;
+      if (accountState.mode === 'google') {
+        return doc(db, 'artifacts', appId, 'users', currentAuthUser.uid, 'progress', 'profile');
+      }
+      if (accountState.mode === 'username' && accountState.normalizedUsername) {
+        return doc(db, 'artifacts', appId, 'public', 'data', 'username_profiles', accountState.normalizedUsername);
+      }
+      return null;
+    }
+
+    function getLeaderboardDocRef() {
+      if (!db || !currentAuthUser) return null;
+      if (accountState.mode === 'google') {
+        return doc(db, 'artifacts', appId, 'public', 'data', 'leaderboard', `google_${currentAuthUser.uid}`);
+      }
+      if (accountState.mode === 'username' && accountState.normalizedUsername) {
+        return doc(db, 'artifacts', appId, 'public', 'data', 'leaderboard', `user_${accountState.normalizedUsername}`);
+      }
+      return null;
+    }
+
+    let syncDebounceTimer = null;
+    function markProgressChanged() {
+      accountState.sessionDirty = true;
+      updateAccountUI();
+      if (accountState.mode === 'guest') {
+        setSyncStatus('', 'Guest (Unsaved)');
+        return;
+      }
+      setSyncStatus('saving', 'Saving...');
+      clearTimeout(syncDebounceTimer);
+      syncDebounceTimer = setTimeout(() => {
+        saveProgressToCloud();
+      }, 450);
+    }
+
+    async function saveProgressToCloud(showConfirmation = false) {
+      if (!firebaseReady || !currentAuthUser || accountState.mode === 'guest') return;
+      const profileRef = getActiveProfileDocRef();
+      const lbRef = getLeaderboardDocRef();
+      if (!profileRef) return;
+
+      setSyncStatus('saving', 'Saving...');
+      try {
+        const masteredCount = FLASHCARDS.filter(c => accountState.progress.flashcards[c.id] === 'mastered').length;
+        const payload = {
+          displayName: accountState.displayName,
+          authType: accountState.mode,
+          email: accountState.email || null,
+          photoURL: accountState.photoURL || null,
+          ownerUid: currentAuthUser.uid,
+          quiz: accountState.progress.quiz,
+          builder: accountState.progress.builder,
+          flashcards: accountState.progress.flashcards,
+          updatedAt: Date.now()
+        };
+        await setDoc(profileRef, payload, { merge: true });
+
+        if (lbRef) {
+          await setDoc(lbRef, {
+            displayName: accountState.displayName,
+            authType: accountState.mode,
+            highScore: accountState.progress.quiz.highScore,
+            bestStreak: accountState.progress.quiz.bestStreak,
+            masteredCount,
+            quizzesTaken: accountState.progress.quiz.quizzesTaken,
+            updatedAt: Date.now()
+          }, { merge: true });
+        }
+
+        accountState.sessionDirty = false;
+        setSyncStatus('synced', 'Synced');
+        if (showConfirmation) showToast('Progress synced to cloud!');
+      } catch (err) {
+        console.error('Cloud save failed:', err);
+        setSyncStatus('offline', 'Sync Error');
+        showToast('Cloud save failed — check connection');
+      }
+    }
+
+    function updateAccountUI() {
+      const accountBtn = document.getElementById('accountBtn');
+      const headerAvatar = document.getElementById('headerAvatar');
+      const headerName = document.getElementById('headerAccountName');
+      const headerSignOutBtn = document.getElementById('headerSignOutBtn');
+
+      const guestView = document.getElementById('authGuestView');
+      const mergeView = document.getElementById('authMergeView');
+      const signedInView = document.getElementById('authSignedInView');
+      const guestHint = document.getElementById('guestProgressHint');
+
+      if (accountState.pendingMerge) {
+        guestView.style.display = 'none';
+        signedInView.style.display = 'none';
+        mergeView.style.display = 'block';
+        return;
+      }
+
+      mergeView.style.display = 'none';
+
+      if (accountState.mode === 'guest') {
+        accountBtn.classList.remove('signed-in');
+        headerAvatar.innerHTML = '&#128100;';
+        headerName.textContent = 'Sign In / Save';
+        headerSignOutBtn.style.display = 'none';
+        guestView.style.display = 'block';
+        signedInView.style.display = 'none';
+        guestHint.style.display = hasUnsavedSessionProgress() ? 'block' : 'none';
+        if (!hasUnsavedSessionProgress()) {
+          setSyncStatus('', 'Guest');
+        }
+      } else {
+        accountBtn.classList.add('signed-in');
+        headerSignOutBtn.style.display = 'grid';
+        const initial = (accountState.displayName || 'U').charAt(0).toUpperCase();
+        if (accountState.photoURL) {
+          headerAvatar.innerHTML = `<img src="${escapeHtml(accountState.photoURL)}" alt="Avatar" onerror="this.remove(); this.parentElement.textContent='${initial}';">`;
+          document.getElementById('profileAvatarLg').innerHTML = `<img src="${escapeHtml(accountState.photoURL)}" alt="Avatar" onerror="this.remove(); this.parentElement.textContent='${initial}';">`;
+        } else {
+          headerAvatar.textContent = accountState.mode === 'username' ? '@' : initial;
+          document.getElementById('profileAvatarLg').textContent = initial;
+        }
+
+        headerName.textContent = accountState.mode === 'username'
+          ? `@${accountState.displayName}`
+          : accountState.displayName;
+
+        guestView.style.display = 'none';
+        signedInView.style.display = 'block';
+
+        document.getElementById('profileDisplayName').textContent = accountState.displayName;
+        const badge = document.getElementById('profileAuthBadge');
+        badge.textContent = accountState.mode === 'google' ? 'Google Account' : 'Username Profile';
+        document.getElementById('profileSubInfo').textContent =
+          accountState.mode === 'google'
+            ? (accountState.email || 'Signed in with Google')
+            : `Restore anytime with username: ${accountState.displayName}`;
+        document.getElementById('profileUidText').textContent =
+          currentAuthUser ? `UID: ${currentAuthUser.uid}` : '';
+
+        // Populate My Cloud Progress stats
+        const p = accountState.progress;
+        const accPct = p.quiz.totalAnswered > 0
+          ? Math.round((p.quiz.totalCorrect / p.quiz.totalAnswered) * 100)
+          : 0;
+        const masteredCount = FLASHCARDS.filter(c => p.flashcards[c.id] === 'mastered').length;
+
+        document.getElementById('profHighScore').textContent = p.quiz.highScore;
+        document.getElementById('profBestStreak').textContent = `${p.quiz.bestStreak} 🔥`;
+        document.getElementById('profQuizzesAcc').textContent = `${p.quiz.quizzesTaken} (${accPct}%)`;
+        document.getElementById('profMastered').textContent = `${masteredCount} / ${FLASHCARDS.length}`;
+        document.getElementById('profBlogBest').textContent = `${p.builder.blogBest} / 7 ${p.builder.blogCompleted ? '✓' : ''}`;
+        document.getElementById('profProductBest').textContent = `${p.builder.productBest} / 6 ${p.builder.productCompleted ? '✓' : ''}`;
+
+        const missedCount = (p.quiz.missedIds || []).length;
+        document.getElementById('profMissedCount').textContent = missedCount;
+        document.getElementById('practiceSavedMissedBtn').style.display = missedCount > 0 ? 'inline-flex' : 'none';
+      }
+    }
+
+    function showAuthError(msg) {
+      const box = document.getElementById('authErrorBox');
+      if (!msg) {
+        box.style.display = 'none';
+        box.textContent = '';
+      } else {
+        box.style.display = 'block';
+        box.textContent = msg;
+      }
+    }
+
+    async function completeAccountSignIn(profileMeta, cloudData) {
+      accountState.mode = profileMeta.mode;
+      accountState.displayName = profileMeta.displayName;
+      accountState.normalizedUsername = profileMeta.normalizedUsername || null;
+      accountState.email = profileMeta.email || null;
+      accountState.photoURL = profileMeta.photoURL || null;
+      accountState.pendingMerge = null;
+
+      if (cloudData && hasUnsavedSessionProgress()) {
+        // Offer merge vs load cloud
+        accountState.pendingMerge = { ...profileMeta, cloudData };
+        accountState.mode = 'guest'; // wait until user picks merge option
+        document.getElementById('mergeDescription').textContent =
+          `Found saved cloud progress for "${profileMeta.displayName}". Would you like to merge your current session progress into it?`;
+        updateAccountUI();
+        openAccountModal('account');
+        return;
+      }
+
+      if (cloudData) {
+        applyProgressToUI(cloudData);
+        accountState.sessionDirty = false;
+        setSyncStatus('synced', 'Synced');
+        showToast(`Loaded cloud progress for ${accountState.displayName}!`);
+      } else {
+        // Brand new cloud profile — save current session progress automatically
+        updateAccountUI();
+        await saveProgressToCloud(false);
+        showToast(`Cloud profile created for ${accountState.displayName}!`);
+      }
+    }
+
+    async function handleGoogleSignIn() {
+      showAuthError('');
+      if (!firebaseReady || !auth) {
+        showAuthError('Cloud services are still initializing. Please try again in a moment.');
+        return;
+      }
+      try {
+        const provider = new GoogleAuthProvider();
+        const result = await signInWithPopup(auth, provider);
+        const user = result.user;
+        currentAuthUser = user;
+        const ref = doc(db, 'artifacts', appId, 'users', user.uid, 'progress', 'profile');
+        const snap = await getDoc(ref);
+        await completeAccountSignIn({
+          mode: 'google',
+          displayName: user.displayName || 'Google Learner',
+          email: user.email || null,
+          photoURL: user.photoURL || null
+        }, snap.exists() ? snap.data() : null);
+      } catch (err) {
+        console.error('Google Sign-In error:', err);
+        if (err.code === 'auth/popup-blocked' || err.code === 'auth/popup-closed-by-user' || err.code === 'auth/unauthorized-domain') {
+          showAuthError('Google sign-in popup was blocked or unavailable in this preview frame. You can use a custom Username below to save your progress to the cloud immediately!');
+        } else {
+          showAuthError(`Google Sign-In error: ${err.message || 'Please try again or use a Username.'}`);
+        }
+      }
+    }
+
+    async function handleUsernameSignIn(rawName) {
+      showAuthError('');
+      const cleaned = rawName.trim();
+      if (!/^[a-zA-Z0-9_-]{3,20}$/.test(cleaned)) {
+        showAuthError('Username must be 3–20 characters using only letters, numbers, underscores (_), or hyphens (-).');
+        return;
+      }
+      if (!firebaseReady || !auth || !currentAuthUser) {
+        showAuthError('Cloud services are still connecting. Please wait a second and try again.');
+        return;
+      }
+
+      const normalized = cleaned.toLowerCase();
+      setSyncStatus('saving', 'Loading...');
+      try {
+        const ref = doc(db, 'artifacts', appId, 'public', 'data', 'username_profiles', normalized);
+        const snap = await getDoc(ref);
+        await completeAccountSignIn({
+          mode: 'username',
+          displayName: snap.exists() && snap.data().displayName ? snap.data().displayName : cleaned,
+          normalizedUsername: normalized,
+          email: null,
+          photoURL: null
+        }, snap.exists() ? snap.data() : null);
+      } catch (err) {
+        console.error('Username load error:', err);
+        setSyncStatus('offline', 'Error');
+        showAuthError('Could not load username profile. Please try again.');
+      }
+    }
+
+    async function handleSignOut() {
+      const wasGoogle = accountState.mode === 'google';
+      accountState.mode = 'guest';
+      accountState.displayName = '';
+      accountState.normalizedUsername = null;
+      accountState.email = null;
+      accountState.photoURL = null;
+      accountState.pendingMerge = null;
+      accountState.sessionDirty = false;
+      applyProgressToUI(createEmptyProgress());
+      setSyncStatus('', 'Guest');
+
+      if (wasGoogle && auth) {
+        try {
+          await signOut(auth);
+          // Re-authenticate anonymously so Firestore rules stay satisfied for leaderboard & username login
+          if (initialAuthToken) {
+            await signInWithCustomToken(auth, initialAuthToken);
+          } else {
+            await signInAnonymously(auth);
+          }
+        } catch (err) {
+          console.error('Sign out error:', err);
+        }
+      }
+      showToast('Signed out — playing in Guest Mode');
+    }
+
+    function subscribeLeaderboard() {
+      if (!db || !currentAuthUser) return;
+      if (leaderboardUnsub) leaderboardUnsub();
+      const lbCol = collection(db, 'artifacts', appId, 'public', 'data', 'leaderboard');
+      leaderboardUnsub = onSnapshot(lbCol, (snapshot) => {
+        const rows = [];
+        snapshot.forEach(docSnap => {
+          rows.push({ id: docSnap.id, ...docSnap.data() });
+        });
+        // Sort in JS memory (no compound Firestore orderBy/limit queries)
+        rows.sort((a, b) => {
+          if ((b.highScore || 0) !== (a.highScore || 0)) return (b.highScore || 0) - (a.highScore || 0);
+          return (b.masteredCount || 0) - (a.masteredCount || 0);
+        });
+        renderLeaderboard(rows.slice(0, 15));
+      }, (error) => {
+        console.error('Leaderboard listener error:', error);
+        document.getElementById('leaderboardList').innerHTML =
+          '<div style="text-align:center; padding:18px; color:var(--text-muted); font-size:0.85rem;">Unable to load leaderboard right now.</div>';
+      });
+    }
+
+    function renderLeaderboard(rows) {
+      const container = document.getElementById('leaderboardList');
+      if (!rows.length) {
+        container.innerHTML = '<div style="text-align:center; padding:24px; color:var(--text-muted); font-size:0.88rem;">No cloud scores yet. Sign in and finish a quiz to claim #1!</div>';
+        return;
+      }
+      const myId = accountState.mode === 'google' && currentAuthUser
+        ? `google_${currentAuthUser.uid}`
+        : (accountState.mode === 'username' && accountState.normalizedUsername ? `user_${accountState.normalizedUsername}` : null);
+
+      container.innerHTML = '';
+      rows.forEach((row, idx) => {
+        const rank = idx + 1;
+        const isMe = myId && row.id === myId;
+        const div = document.createElement('div');
+        div.className = `lb-row ${isMe ? 'me' : ''}`;
+        const rankClass = rank === 1 ? 'r1' : rank === 2 ? 'r2' : rank === 3 ? 'r3' : '';
+        div.innerHTML = `
+          <div class="lb-rank ${rankClass}">#${rank}</div>
+          <div style="min-width:0;">
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+              <strong style="font-size:0.9rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(row.displayName || 'Player')}</strong>
+              <span class="brand-badge" style="font-size:0.62rem; padding:1px 6px;">${row.authType === 'google' ? 'Google' : 'User'}</span>
+              ${isMe ? '<span style="font-size:0.7rem; color:var(--attr-cyan); font-weight:700;">(You)</span>' : ''}
+            </div>
+            <div style="font-size:0.75rem; color:var(--text-muted);">
+              Best Streak: ${row.bestStreak || 0} &#128293; &bull; Mastered: ${row.masteredCount || 0}/${FLASHCARDS.length}
+            </div>
+          </div>
+          <div class="mono" style="font-size:1.05rem; font-weight:800; color:var(--tag-coral);">${row.highScore || 0}</div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    // Modal controls
+    const accountModal = document.getElementById('accountModal');
+    function openAccountModal(tabName = 'account') {
+      accountModal.classList.add('open');
+      showAuthError('');
+      switchModalTab(tabName);
+      updateAccountUI();
+    }
+
+    function closeAccountModal() {
+      accountModal.classList.remove('open');
+    }
+
+    function switchModalTab(tabName) {
+      document.querySelectorAll('.modal-tab').forEach(t => {
+        t.classList.toggle('active', t.dataset.modalTab === tabName);
+      });
+      document.getElementById('modalTabAccount').style.display = tabName === 'account' ? 'block' : 'none';
+      document.getElementById('modalTabLeaderboard').style.display = tabName === 'leaderboard' ? 'block' : 'none';
+    }
+
+    document.getElementById('accountBtn').addEventListener('click', () => openAccountModal('account'));
+    document.getElementById('closeAccountModalBtn').addEventListener('click', closeAccountModal);
+    accountModal.addEventListener('click', e => {
+      if (e.target === accountModal) closeAccountModal();
+    });
+    document.querySelectorAll('.modal-tab').forEach(tab => {
+      tab.addEventListener('click', () => switchModalTab(tab.dataset.modalTab));
+    });
+
+    document.getElementById('googleSignInBtn').addEventListener('click', handleGoogleSignIn);
+    document.getElementById('usernameAuthForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const val = document.getElementById('usernameInput').value;
+      handleUsernameSignIn(val);
+    });
+
+    document.getElementById('mergeKeepBothBtn').addEventListener('click', async () => {
+      const pending = accountState.pendingMerge;
+      if (!pending) return;
+      const merged = mergeProgressData(pending.cloudData, accountState.progress);
+      accountState.mode = pending.mode;
+      accountState.displayName = pending.displayName;
+      accountState.normalizedUsername = pending.normalizedUsername || null;
+      accountState.email = pending.email || null;
+      accountState.photoURL = pending.photoURL || null;
+      accountState.pendingMerge = null;
+      applyProgressToUI(merged);
+      await saveProgressToCloud(true);
+    });
+
+    document.getElementById('mergeUseCloudBtn').addEventListener('click', () => {
+      const pending = accountState.pendingMerge;
+      if (!pending) return;
+      accountState.mode = pending.mode;
+      accountState.displayName = pending.displayName;
+      accountState.normalizedUsername = pending.normalizedUsername || null;
+      accountState.email = pending.email || null;
+      accountState.photoURL = pending.photoURL || null;
+      accountState.pendingMerge = null;
+      accountState.sessionDirty = false;
+      applyProgressToUI(pending.cloudData);
+      setSyncStatus('synced', 'Synced');
+      showToast(`Loaded cloud profile for ${accountState.displayName}`);
+    });
+
+    document.getElementById('manualSyncBtn').addEventListener('click', () => saveProgressToCloud(true));
+    document.getElementById('modalSignOutBtn').addEventListener('click', handleSignOut);
+    document.getElementById('headerSignOutBtn').addEventListener('click', handleSignOut);
+
+    document.getElementById('practiceSavedMissedBtn').addEventListener('click', () => {
+      const ids = accountState.progress.quiz.missedIds || [];
+      const missedPool = QUIZ_QUESTIONS.filter(q => ids.includes(q.id));
+      if (!missedPool.length) {
+        showToast('No saved missed questions to practice!');
+        return;
+      }
+      closeAccountModal();
+      // Switch to Exam Quiz tab
+      navTabs.forEach(t => t.classList.toggle('active', t.dataset.mode === 'quiz'));
+      modeSections.forEach(sec => sec.classList.toggle('active', sec.id === 'mode-quiz'));
+      startQuizRound(missedPool);
+      showToast(`Practicing ${missedPool.length} saved missed tag(s)`);
+    });
+
+    async function initFirebase() {
+      if (!firebaseConfig) {
+        setSyncStatus('offline', 'Offline');
+        return;
+      }
+      try {
+        fbApp = initializeApp(firebaseConfig);
+        auth = getAuth(fbApp);
+        db = getFirestore(fbApp);
+
+        // RULE 3: Authenticate FIRST before any Firestore queries
+        if (initialAuthToken) {
+          await signInWithCustomToken(auth, initialAuthToken);
+        } else {
+          await signInAnonymously(auth);
+        }
+        firebaseReady = true;
+
+        onAuthStateChanged(auth, async (user) => {
+          currentAuthUser = user;
+          if (!user) return;
+
+          subscribeLeaderboard();
+
+          // If user is already signed in with Google (e.g. session restored), load their Google profile
+          const isGoogleUser = user.providerData && user.providerData.some(p => p.providerId === 'google.com');
+          if (isGoogleUser && accountState.mode !== 'google') {
+            try {
+              const ref = doc(db, 'artifacts', appId, 'users', user.uid, 'progress', 'profile');
+              const snap = await getDoc(ref);
+              await completeAccountSignIn({
+                mode: 'google',
+                displayName: user.displayName || 'Google Learner',
+                email: user.email || null,
+                photoURL: user.photoURL || null
+              }, snap.exists() ? snap.data() : null);
+            } catch (err) {
+              console.error('Error restoring Google profile:', err);
+            }
+          }
+        });
+      } catch (err) {
+        console.error('Firebase init failed:', err);
+        setSyncStatus('offline', 'Offline');
+      }
+    }
+
+    /* ==========================================================================
+       INITIALIZE ALL MODES ON LOAD
+       ========================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      startQuizRound();
+      loadBuilderChallenge('blog');
+      filterCardDeck();
+      updateAccountUI();
+      initFirebase();
+    });
+  </script>
+</body>
+</html>
